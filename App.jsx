@@ -1,0 +1,87 @@
+import React, { useEffect, useState } from 'react';
+import { supabase, isSupabaseConfigured } from './supabase';
+import { translations } from './translations';
+import { ShieldCheck, TrendingUp, Globe2, ArrowUpRight, LockKeyhole, Menu, X, LayoutDashboard, CircleHelp, LogOut, UserRound, Activity } from 'lucide-react';
+
+const languages = [{code:'en',label:'English'},{code:'pt',label:'Português'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'}];
+
+export default function App() {
+  const [lang,setLang] = useState('en');
+  const [page,setPage] = useState('home');
+  const [session,setSession] = useState(null);
+  const [profile,setProfile] = useState(null);
+  const [busy,setBusy] = useState(false);
+  const [notice,setNotice] = useState('');
+  const [mobileOpen,setMobileOpen] = useState(false);
+  const [form,setForm] = useState({fullName:'',email:'',password:'',confirm:''});
+  const t = translations[lang];
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({data}) => setSession(data.session));
+    const { data:{subscription} } = supabase.auth.onAuthStateChange((_event,next) => setSession(next));
+    return () => subscription.unsubscribe();
+  },[]);
+  useEffect(() => {
+    async function loadProfile() {
+      if (!session?.user) { setProfile(null); return; }
+      const {data} = await supabase.from('profiles').select('full_name, role').eq('id',session.user.id).maybeSingle();
+      setProfile(data || {full_name:session.user.email,role:'client'});
+    }
+    if (isSupabaseConfigured) loadProfile();
+  },[session]);
+
+  const update = e => setForm({...form,[e.target.name]:e.target.value});
+  async function submit(e) {
+    e.preventDefault(); setNotice('');
+    if (!isSupabaseConfigured) { setNotice(t.noConfig); return; }
+    if (page === 'signup' && form.password !== form.confirm) { setNotice('Passwords do not match.'); return; }
+    setBusy(true);
+    try {
+      if (page === 'signup') {
+        const {error} = await supabase.auth.signUp({email:form.email,password:form.password,options:{data:{full_name:form.fullName}}});
+        if (error) throw error;
+        setNotice(t.verify); setPage('login');
+      } else {
+        const {error} = await supabase.auth.signInWithPassword({email:form.email,password:form.password});
+        if (error) throw error;
+        setPage('dashboard');
+      }
+    } catch(err) { setNotice(err.message || 'Something went wrong.'); }
+    finally { setBusy(false); }
+  }
+  async function logout() { await supabase.auth.signOut(); setPage('home'); setNotice(''); }
+  const go = p => { setPage(p); setMobileOpen(false); setNotice(''); };
+  const signedIn = Boolean(session);
+
+  return <div className="app-shell">
+    <header className="topbar">
+      <a className="brand" href="#" onClick={()=>go('home')}><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></a>
+      <button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
+      <nav className={mobileOpen?'nav open':'nav'}>
+        <button onClick={()=>go('home')}>{t.home}</button><button onClick={()=>go('about')}>{t.about}</button><button onClick={()=>go('support')}>{t.support}</button>
+        <label className="language"><Globe2 size={16}/><select value={lang} onChange={e=>setLang(e.target.value)} aria-label={t.language}>{languages.map(l=><option key={l.code} value={l.code}>{l.label}</option>)}</select></label>
+        {signedIn ? <button className="nav-cta" onClick={()=>go('dashboard')}>{t.dashboard}</button> : <><button className="login-link" onClick={()=>go('login')}>{t.login}</button><button className="nav-cta" onClick={()=>go('signup')}>{t.signup}</button></>}
+      </nav>
+    </header>
+
+    {page==='home' && <main>
+      <section className="hero">
+        <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> PROFESSIONAL TRADING PORTAL</div><h1>{t.hero.split('. ')[0]}.<br/><em>{t.hero.split('. ').slice(1).join('. ')}</em></h1><p>{t.sub}</p><div className="hero-actions"><button className="gold-btn" onClick={()=>go(signedIn?'dashboard':'signup')}>{t.getStarted}<ArrowUpRight size={18}/></button><button className="text-btn" onClick={()=>go('about')}>{t.learnMore}</button></div><div className="trust-row"><span><ShieldCheck size={17}/> Secure access</span><span><LockKeyhole size={16}/> Private account</span><span><Globe2 size={16}/> Global access</span></div></div>
+        <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="chart-card"><div className="chart-head"><span>MARKET INSIGHT</span><span className="live-dot">● LIVE UI</span></div><div className="chart-value">Trading <b>Hub</b></div><div className="chart-sub">Your account, all in one place</div><svg viewBox="0 0 440 150" role="img" aria-label="Decorative rising chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d9ad55" stopOpacity=".3"/><stop offset="1" stopColor="#d9ad55" stopOpacity="0"/></linearGradient></defs><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8 V150 H0Z" fill="url(#area)"/><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8" fill="none" stroke="#e3b85f" strokeWidth="3" strokeLinecap="round"/></svg><div className="chart-foot"><span>ACCOUNT PORTAL</span><span>DESIGNED FOR ACCESS</span></div></div><div className="floating-chip"><TrendingUp size={18}/> <span>One hub.<br/><b>Clear oversight.</b></span></div></div>
+      </section>
+      <section className="features"><div className="section-label">BUILT AROUND YOUR EXPERIENCE</div><h2>A smarter way to manage your access.</h2><div className="feature-grid"><Feature icon={<ShieldCheck/>} title="Secure account access" text="Register and sign in using Supabase email authentication."/><Feature icon={<LayoutDashboard/>} title="Personal dashboard" text="A dedicated space for your account and important updates."/><Feature icon={<Globe2/>} title="Five languages" text="Switch between English, Portuguese, French, Spanish and Italian."/></div></section>
+    </main>}
+
+    {page==='about' && <main className="simple-page"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>Designed for a more organised trading experience.</h1><p>John Maxwell Trading Hub provides a central online portal for client access, account information and support. The portal interface does not promise investment returns or execute trades.</p><button className="gold-btn" onClick={()=>go('signup')}>{t.getStarted}<ArrowUpRight size={18}/></button></main>}
+    {page==='support' && <main className="simple-page"><div className="eyebrow">CLIENT SUPPORT</div><h1>We're here to help.</h1><p>{t.supportText}</p><div className="notice">Support contact details can be added here when you provide the official business email address.</div></main>}
+
+    {(page==='login'||page==='signup') && <main className="auth-wrap"><div className="auth-aside"><div className="eyebrow"><ShieldCheck size={16}/> {t.secure}</div><h2>{page==='signup'?'Start with a secure account.':'Your trading space, ready when you are.'}</h2><p>Access your personal portal from your phone, tablet or computer.</p><div className="aside-stats"><span><LockKeyhole/> Protected sign-in</span><span><Globe2/> Multi-language portal</span></div></div><form className="auth-card" onSubmit={submit}><div className="section-label">{page==='signup'?'NEW CLIENT':'CLIENT ACCESS'}</div><h2>{page==='signup'?t.signup:t.login}</h2><p className="muted">{page==='signup'?'Create your secure client account.':'Sign in to continue to your dashboard.'}</p>{page==='signup'&&<Field label={t.fullName} name="fullName" value={form.fullName} onChange={update} placeholder="Your full name"/>}<Field label={t.email} name="email" type="email" value={form.email} onChange={update} placeholder="name@example.com"/><Field label={t.password} name="password" type="password" value={form.password} onChange={update} placeholder="At least 8 characters"/>{page==='signup'&&<Field label={t.confirm} name="confirm" type="password" value={form.confirm} onChange={update} placeholder="Repeat password"/>}<button className="gold-btn full" disabled={busy}>{busy?'Please wait…':page==='signup'?t.create:t.signIn}<ArrowUpRight size={18}/></button>{notice&&<div className="notice" role="status">{notice}</div>}<p className="switch-auth">{page==='signup'?'Already registered?':'New to the hub?'} <button type="button" onClick={()=>go(page==='signup'?'login':'signup')}>{page==='signup'?t.login:t.signup}</button></p>{!isSupabaseConfigured&&<p className="config-hint">{t.noConfig}</p>}</form></main>}
+
+    {page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div><div className="dash-grid"><div className="dash-card wide"><span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>{profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
+    {page==='admin' && <main className="simple-page"><div className="eyebrow">ADMINISTRATION</div><h1>{t.admin}</h1><p>Administrator access is role-controlled in the Supabase database. User management tools can be added after the first administrator is securely assigned.</p><button className="outline-btn" onClick={()=>go('dashboard')}>Back to dashboard</button></main>}
+    <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
+  </div>;
+}
+function Feature({icon,title,text}) { return <article className="feature-card"><div className="feature-icon">{icon}</div><h3>{title}</h3><p>{text}</p></article>; }
+function Field({label,name,type='text',value,onChange,placeholder}) { return <label className="field"><span>{label}</span><input required name={name} type={type} value={value} onChange={onChange} placeholder={placeholder} minLength={type==='password'?8:undefined}/></label>; }
