@@ -23,14 +23,31 @@ export default function App() {
     return () => subscription.unsubscribe();
   },[]);
   useEffect(() => {
-    async function loadProfile() {
-      if (!session?.user) { setProfile(null); return; }
-      const {data} = await supabase.from('profiles').select('full_name, role').eq('id',session.user.id).maybeSingle();
-      setProfile(data || {full_name:session.user.email,role:'client'});
+  async function loadProfile() {
+    if (!session?.user || !supabase) {
+      setProfile(null);
+      return;
     }
-    if (isSupabaseConfigured) loadProfile();
-  },[session]);
 
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('full_name, role')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Profile loading error:', error.message);
+      setProfile(null);
+      return;
+    }
+
+    setProfile(data);
+  }
+
+  if (isSupabaseConfigured) {
+    loadProfile();
+  }
+}, [session]);
   const update = e => setForm({...form,[e.target.name]:e.target.value});
   async function submit(e) {
     e.preventDefault(); setNotice('');
