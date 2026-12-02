@@ -158,7 +158,41 @@ const [clientsError,setClientsError] = useState('');
   <button className="outline-btn" onClick={() => go('dashboard')}>
     Back to dashboard
   </button>
-</main>}<div className="eyebrow">ADMINISTRATION</div><h1>{t.admin}</h1><p>Administrator access is role-controlled in the Supabase database. User management tools can be added after the first administrator is securely assigned.</p><button className="outline-btn" onClick={()=>go('dashboard')}>Back to dashboard</button></main>}
+{page==='admin' && <main className="simple-page">
+  <div className="eyebrow">ADMINISTRATION</div>
+  <h1>Admin Panel</h1>
+  <p>Manage and monitor registered client accounts.</p>
+
+  <div className="dash-card">
+    <h2>Registered Clients ({clients.length})</h2>
+
+    {clientsLoading && <p>Loading clients...</p>}
+
+    {clientsError && (
+      <div className="notice">
+        Unable to load clients: {clientsError}
+      </div>
+    )}
+
+    {!clientsLoading && !clientsError && clients.length === 0 && (
+      <p>No registered clients found.</p>
+    )}
+
+    {!clientsLoading && clients.map(client => (
+      <div key={client.id} className="client-row">
+        <h3>{client.full_name || 'Unnamed client'}</h3>
+        <p>{client.role}</p>
+        <small>
+          Registered: {new Date(client.created_at).toLocaleDateString()}
+        </small>
+      </div>
+    ))}
+  </div>
+
+  <button className="outline-btn" onClick={() => go('dashboard')}>
+    Back to dashboard
+  </button>
+</main>}
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
 }
