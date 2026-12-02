@@ -40,10 +40,13 @@ export default function App() {
       .maybeSingle();
 
     if (error) {
-      console.error('Profile error:', error.message);
-      setProfile(null);
-    } else {
-      setProfile(data);
+  console.error('Profile error:', error.message);
+  setNotice('Profile error: ' + error.message);
+  setProfile(null);
+} else {
+  console.log('Loaded profile:', data);
+  setProfile(data);
+  setNotice('Loaded role: ' + (data?.role || 'No role found'));
     }
 
     setProfileLoading(false);
