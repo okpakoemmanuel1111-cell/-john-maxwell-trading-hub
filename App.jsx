@@ -101,6 +101,31 @@ export default function App() {
   </div>;
 }
 function Feature({icon,title,text}) {
+  return (
+    <article className="feature-card">
+      <div className="feature-icon">{icon}</div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </article>
+  );
+}
+
+function Field({label,name,type='text',value,onChange,placeholder}) {
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <input
+        required
+        name={name}
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        minLength={type==='password'?8:undefined}
+      />
+    </label>
+  );
+}
   return <article className="feature-card">
     <div className="feature-icon">{icon}</div>
     <h3>{title}</h3>
