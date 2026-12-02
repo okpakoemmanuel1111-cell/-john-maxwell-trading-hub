@@ -51,6 +51,31 @@ const [clientsError,setClientsError] = useState('');
     loadProfile();
   }
 }, [session]);
+  useEffect(() => {
+  async function loadClients() {
+    if (page !== 'admin' || !session?.user || profile?.role !== 'admin') {
+      return;
+    }
+
+    setClientsLoading(true);
+    setClientsError('');
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, full_name, role, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      setClientsError(error.message);
+    } else {
+      setClients(data || []);
+    }
+
+    setClientsLoading(false);
+  }
+
+  loadClients();
+}, [page, session, profile]);
   const update = e => setForm({...form,[e.target.name]:e.target.value});
   async function submit(e) {
     e.preventDefault(); setNotice('');
