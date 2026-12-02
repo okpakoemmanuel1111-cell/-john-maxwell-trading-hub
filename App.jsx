@@ -124,7 +124,41 @@ const [clientsError,setClientsError] = useState('');
     {(page==='login'||page==='signup') && <main className="auth-wrap"><div className="auth-aside"><div className="eyebrow"><ShieldCheck size={16}/> {t.secure}</div><h2>{page==='signup'?'Start with a secure account.':'Your trading space, ready when you are.'}</h2><p>Access your personal portal from your phone, tablet or computer.</p><div className="aside-stats"><span><LockKeyhole/> Protected sign-in</span><span><Globe2/> Multi-language portal</span></div></div><form className="auth-card" onSubmit={submit}><div className="section-label">{page==='signup'?'NEW CLIENT':'CLIENT ACCESS'}</div><h2>{page==='signup'?t.signup:t.login}</h2><p className="muted">{page==='signup'?'Create your secure client account.':'Sign in to continue to your dashboard.'}</p>{page==='signup'&&<Field label={t.fullName} name="fullName" value={form.fullName} onChange={update} placeholder="Your full name"/>}<Field label={t.email} name="email" type="email" value={form.email} onChange={update} placeholder="name@example.com"/><Field label={t.password} name="password" type="password" value={form.password} onChange={update} placeholder="At least 8 characters"/>{page==='signup'&&<Field label={t.confirm} name="confirm" type="password" value={form.confirm} onChange={update} placeholder="Repeat password"/>}<button className="gold-btn full" disabled={busy}>{busy?'Please wait…':page==='signup'?t.create:t.signIn}<ArrowUpRight size={18}/></button>{notice&&<div className="notice" role="status">{notice}</div>}<p className="switch-auth">{page==='signup'?'Already registered?':'New to the hub?'} <button type="button" onClick={()=>go(page==='signup'?'login':'signup')}>{page==='signup'?t.login:t.signup}</button></p>{!isSupabaseConfigured&&<p className="config-hint">{t.noConfig}</p>}</form></main>}
 
     {page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div><div className="dash-grid"><div className="dash-card wide"><span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>{profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
-    {page==='admin' && <main className="simple-page"><div className="eyebrow">ADMINISTRATION</div><h1>{t.admin}</h1><p>Administrator access is role-controlled in the Supabase database. User management tools can be added after the first administrator is securely assigned.</p><button className="outline-btn" onClick={()=>go('dashboard')}>Back to dashboard</button></main>}
+    {page==='admin' && <main className="simple-page">
+  <div className="eyebrow">ADMINISTRATION</div>
+  <h1>Admin Panel</h1>
+  <p>Manage and monitor registered client accounts.</p>
+
+  <div className="dash-card">
+    <h2>Registered Clients ({clients.length})</h2>
+
+    {clientsLoading && <p>Loading clients...</p>}
+
+    {clientsError && (
+      <div className="notice">
+        Unable to load clients: {clientsError}
+      </div>
+    )}
+
+    {!clientsLoading && !clientsError && clients.length === 0 && (
+      <p>No registered clients found.</p>
+    )}
+
+    {!clientsLoading && clients.map(client => (
+      <div key={client.id} className="client-row">
+        <h3>{client.full_name || 'Unnamed client'}</h3>
+        <p>{client.role}</p>
+        <small>
+          Registered: {new Date(client.created_at).toLocaleDateString()}
+        </small>
+      </div>
+    ))}
+  </div>
+
+  <button className="outline-btn" onClick={() => go('dashboard')}>
+    Back to dashboard
+  </button>
+</main>}<div className="eyebrow">ADMINISTRATION</div><h1>{t.admin}</h1><p>Administrator access is role-controlled in the Supabase database. User management tools can be added after the first administrator is securely assigned.</p><button className="outline-btn" onClick={()=>go('dashboard')}>Back to dashboard</button></main>}
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
 }
