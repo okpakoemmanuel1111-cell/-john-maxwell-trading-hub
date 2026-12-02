@@ -10,6 +10,9 @@ export default function App() {
   const [page,setPage] = useState('home');
   const [session,setSession] = useState(null);
   const [profile,setProfile] = useState(null);
+  const [clients, setClients] = useState([]);
+const [clientsLoading, setClientsLoading] = useState(false);
+const [clientsError, setClientsError] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
   const [busy,setBusy] = useState(false);
   const [notice,setNotice] = useState('');
