@@ -109,5 +109,5 @@ export default function App() {
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
 }
-function Feature({icon,title,text}) { return <article className="feature-card"><div className="feature-icon">{icon}</div><h3>{title}</h3><p>{text}</p></article>; 
+function Feature({icon,title,text}) { return <article className="feature-card"><div className="feature-icon">{icon}</div><h3>{title}</h3><p>{text}</p></article>; }
 function Field({label,name,type='text',value,onChange,placeholder}) { return <label className="field"><span>{label}</span><input required name={name} type={type} value={value} onChange={onChange} placeholder={placeholder} minLength={type==='password'?8:undefined}/></label>; }
