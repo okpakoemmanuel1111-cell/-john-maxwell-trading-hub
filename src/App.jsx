@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+ React, { useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from './supabase';
 import { translations } from './translations';
 import { ShieldCheck, TrendingUp, Globe2, ArrowUpRight, LockKeyhole, Menu, X, LayoutDashboard, CircleHelp, LogOut, UserRound, Activity } from 'lucide-react';
 
-const languages = [{code:'en',label:'English'},{code:'pt',label:'Português'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'}];
+const languages =import [{code:'en',label:'English'},{code:'pt',label:'Português'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'}];
 
 export default function App() {
   const [lang,setLang] = useState('en');
@@ -148,6 +148,32 @@ const [clientsError, setClientsError] = useState('');
   setDepositNotice('Deposit request submitted successfully.');
   setDepositAmount('');
   setDepositReference('');
+  }
+
+  async function updateDepositStatus(depositId, status) {
+  if (!session?.user || profile?.role !== 'admin') return;
+
+  const { data, error } = await supabase
+    .from('deposit_requests')
+    .update({
+      status: status,
+      reviewed_by: session.user.id,
+      reviewed_at: new Date().toISOString()
+    })
+    .eq('id', depositId)
+    .select()
+    .single();
+
+  if (error) {
+    setDepositNotice(error.message);
+    return;
+  }
+
+  setDeposits(current =>
+    current.map(deposit =>
+      deposit.id === depositId ? data : deposit
+    )
+  );
   }
 
   const update = e => setForm({...form,[e.target.name]:e.target.value});
@@ -323,6 +349,23 @@ const [clientsError, setClientsError] = useState('');
       <p>Payment Method: {deposit.payment_method}</p>
       <p>Reference: {deposit.payment_reference || 'Not provided'}</p>
       <p>Status: {deposit.status}</p>
+      {deposit.status === 'pending' && (
+  <div className="action-row">
+    <button
+      className="gold-btn"
+      onClick={() => updateDepositStatus(deposit.id, 'approved')}
+    >
+      Approve
+    </button>
+
+    <button
+      className="outline-btn"
+      onClick={() => updateDepositStatus(deposit.id, 'rejected')}
+    >
+      Reject
+    </button>
+  </div>
+)}
     </div>
   ))}
 </div>
