@@ -11,6 +11,7 @@ export default function App() {
   const [session,setSession] = useState(null);
   const [profile,setProfile] = useState(null);
   const [clients, setClients] = useState([]);
+  const [selectedClient, setSelectedClient] = useState(null);
 const [clientsLoading, setClientsLoading] = useState(false);
 const [clientsError, setClientsError] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
@@ -156,8 +157,32 @@ const [clientsError, setClientsError] = useState('');
         <small>
           Registered: {new Date(client.created_at).toLocaleDateString()}
         </small>
+        <button
+  className="outline-btn"
+  onClick={() => setSelectedClient(client)}
+>
+  View Details
+</button>
       </div>
     ))}
+    {selectedClient && (
+  <div className="client-row">
+    <h2>Client Details</h2>
+    <p><strong>Name:</strong> {selectedClient.full_name || 'Unnamed client'}</p>
+    <p><strong>Role:</strong> {selectedClient.role}</p>
+    <p><strong>Client ID:</strong> {selectedClient.id}</p>
+    <p>
+      <strong>Registered:</strong>{' '}
+      {new Date(selectedClient.created_at).toLocaleDateString()}
+    </p>
+    <button
+      className="outline-btn"
+      onClick={() => setSelectedClient(null)}
+    >
+      Close Details
+    </button>
+  </div>
+)}
   </div>
 
   <button className="outline-btn" onClick={() => go('dashboard')}>
