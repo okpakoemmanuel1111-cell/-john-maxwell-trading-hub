@@ -148,6 +148,46 @@ const [clientsError, setClientsError] = useState('');
 
   loadClientWithdrawals();
 }, [page, session, profile]);
+  async function submitWithdrawal(e) {
+  e.preventDefault();
+  setWithdrawalNotice('');
+
+  if (!session?.user) {
+    setWithdrawalNotice('Please sign in first.');
+    return;
+  }
+
+  const amount = Number(withdrawalAmount);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    setWithdrawalNotice('Enter a valid withdrawal amount.');
+    return;
+  }
+
+  if (!withdrawalDetails.trim()) {
+    setWithdrawalNotice('Enter your bank or wallet details.');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('withdrawal_requests')
+    .insert({
+      user_id: session.user.id,
+      amount,
+      currency: withdrawalCurrency,
+      payment_method: withdrawalMethod,
+      payment_details: withdrawalDetails.trim()
+    });
+
+  if (error) {
+    setWithdrawalNotice(error.message);
+    return;
+  }
+
+  setWithdrawalNotice('Withdrawal request submitted successfully.');
+  setWithdrawalAmount('');
+  setWithdrawalDetails('');
+  }
   async function submitDeposit(e) {
   e.preventDefault();
   setDepositNotice('');
@@ -184,7 +224,31 @@ const [clientsError, setClientsError] = useState('');
   setDepositReference('');
   }
 
-  async function updateDepositStatus(depositId, status) {
+  async function updateDepositStatus(depositId, status) async function updateWithdrawalStatus(withdrawalId, status) {
+  if (!session?.user || profile?.role !== 'admin') return;
+
+  const { data, error } = await supabase
+    .from('withdrawal_requests')
+    .update({
+      status,
+      reviewed_by: session.user.id,
+      reviewed_at: new Date().toISOString()
+    })
+    .eq('id', withdrawalId)
+    .select()
+    .single();
+
+  if (error) {
+    setWithdrawalNotice(error.message);
+    return;
+  }
+
+  setWithdrawals(current =>
+    current.map(withdrawal =>
+      withdrawal.id === withdrawalId ? data : withdrawal
+    )
+  );
+  }{
   if (!session?.user || profile?.role !== 'admin') return;
 
   const { data, error } = await supabase
