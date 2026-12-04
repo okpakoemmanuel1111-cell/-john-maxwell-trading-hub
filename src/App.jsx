@@ -1,4 +1,4 @@
- React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from './supabase';
 import { translations } from './translations';
 import { ShieldCheck, TrendingUp, Globe2, ArrowUpRight, LockKeyhole, Menu, X, LayoutDashboard, CircleHelp, LogOut, UserRound, Activity } from 'lucide-react';
