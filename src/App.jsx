@@ -305,7 +305,7 @@ const [clientsError, setClientsError] = useState('');
 
   async function updateDepositStatus(depositId, status) {
   if (!session?.user) {
-  setWithdrawalNotice('You must be logged in.');
+  setDepositNotice('You must be logged in.');
   return;
 }
 
