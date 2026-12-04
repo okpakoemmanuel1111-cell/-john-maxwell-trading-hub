@@ -314,7 +314,7 @@ if (profile?.role !== 'admin') {
   return;
 }
 
-setWithdrawalNotice('Processing withdrawal...');
+setDepositNotice('Processing deposit...');
 
   if (status === 'approved') {
     const { error } = await supabase.rpc(
