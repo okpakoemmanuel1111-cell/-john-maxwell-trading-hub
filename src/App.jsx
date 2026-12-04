@@ -906,6 +906,28 @@ alert('APPROVAL SUCCESS');
         <p>
           Selected Client: {selectedClient.full_name || 'Unnamed client'}
         </p>
+        <h3>Client Account Balances</h3>
+
+{adminBalancesLoading && <p>Loading balances...</p>}
+
+{adminBalancesError && (
+  <p>Balance error: {adminBalancesError}</p>
+)}
+
+{!adminBalancesLoading &&
+  !adminBalancesError &&
+  adminClientBalances.length === 0 && (
+    <p>This client has no recorded balances.</p>
+  )}
+
+{adminClientBalances.map(balance => (
+  <div className="client-row" key={balance.currency}>
+    <h3>{balance.currency}</h3>
+    <p>
+      Available Balance: {Number(balance.available_balance).toFixed(2)}
+    </p>
+  </div>
+))}
 
         <label>Credit Amount</label>
         <input
