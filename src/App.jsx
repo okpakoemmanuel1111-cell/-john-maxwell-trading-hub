@@ -249,14 +249,47 @@ const [clientsError, setClientsError] = useState('');
   async function updateDepositStatus(depositId, status) {
   if (!session?.user || profile?.role !== 'admin') return;
 
+  if (status === 'approved') {
+    const { error } = await supabase.rpc(
+      'approve_deposit_request',
+      { p_deposit_id: depositId }
+    );
+
+    if (error) {
+      setDepositNotice(error.message);
+      return;
+    }
+
+    const { data, error: fetchError } = await supabase
+      .from('deposit_requests')
+      .select('*')
+      .eq('id', depositId)
+      .single();
+
+    if (fetchError) {
+      setDepositNotice(fetchError.message);
+      return;
+    }
+
+    setDeposits(current =>
+      current.map(deposit =>
+        deposit.id === depositId ? data : deposit
+      )
+    );
+
+    setDepositNotice('Deposit approved and client balance credited.');
+    return;
+  }
+
   const { data, error } = await supabase
     .from('deposit_requests')
     .update({
-      status: status,
+      status: 'rejected',
       reviewed_by: session.user.id,
       reviewed_at: new Date().toISOString()
     })
     .eq('id', depositId)
+    .eq('status', 'pending')
     .select()
     .single();
 
@@ -270,7 +303,7 @@ const [clientsError, setClientsError] = useState('');
       deposit.id === depositId ? data : deposit
     )
   );
-}
+  }
 
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') return;
