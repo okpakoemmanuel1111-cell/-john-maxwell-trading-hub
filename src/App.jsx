@@ -347,6 +347,7 @@ setWithdrawalNotice('Processing withdrawal...');
   }
 
 async function updateWithdrawalStatus(withdrawalId, status) {
+  alert('Withdrawal function is running');
   if (!session?.user || profile?.role !== 'admin') return;
 
   if (status === 'approved') {
