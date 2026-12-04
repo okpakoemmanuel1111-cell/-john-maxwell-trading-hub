@@ -566,8 +566,8 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     </div>
   ))}
 </div>
-</main>}
-    <div className="dash-card">
+
+<div className="dash-card">
   <h2>Withdrawal Requests</h2>
   <p className="muted">Review and manage client withdrawal requests.</p>
 
