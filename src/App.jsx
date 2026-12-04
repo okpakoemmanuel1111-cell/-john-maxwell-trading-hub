@@ -310,7 +310,7 @@ const [clientsError, setClientsError] = useState('');
 }
 
 if (profile?.role !== 'admin') {
-  setWithdrawalNotice('Administrator access required.');
+  setDepositNotice('Administrator access required.');
   return;
 }
 
