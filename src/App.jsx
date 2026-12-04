@@ -12,6 +12,13 @@ export default function App() {
   const [profile,setProfile] = useState(null);
   const [clients, setClients] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
+  const [depositAmount, setDepositAmount] = useState('');
+const [depositCurrency, setDepositCurrency] = useState('USD');
+const [depositMethod, setDepositMethod] = useState('bank_transfer');
+const [depositReference, setDepositReference] = useState('');
+const [depositNotice, setDepositNotice] = useState('');
+const [deposits, setDeposits] = useState([]);
+const [depositsLoading, setDepositsLoading] = useState(false);
 const [clientsLoading, setClientsLoading] = useState(false);
 const [clientsError, setClientsError] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
@@ -85,6 +92,41 @@ const [clientsError, setClientsError] = useState('');
 
   loadClients();
 }, [page, session, profile]);
+  async function submitDeposit(e) {
+  e.preventDefault();
+  setDepositNotice('');
+
+  if (!session?.user) {
+    setDepositNotice('Please sign in first.');
+    return;
+  }
+
+  const amount = Number(depositAmount);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    setDepositNotice('Enter a valid deposit amount.');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('deposit_requests')
+    .insert({
+      user_id: session.user.id,
+      amount,
+      currency: depositCurrency,
+      payment_method: depositMethod,
+      payment_reference: depositReference || null
+    });
+
+  if (error) {
+    setDepositNotice(error.message);
+    return;
+  }
+
+  setDepositNotice('Deposit request submitted successfully.');
+  setDepositAmount('');
+  setDepositReference('');
+  }
 
   const update = e => setForm({...form,[e.target.name]:e.target.value});
   async function submit(e) {
@@ -133,7 +175,58 @@ const [clientsError, setClientsError] = useState('');
 
     {(page==='login'||page==='signup') && <main className="auth-wrap"><div className="auth-aside"><div className="eyebrow"><ShieldCheck size={16}/> {t.secure}</div><h2>{page==='signup'?'Start with a secure account.':'Your trading space, ready when you are.'}</h2><p>Access your personal portal from your phone, tablet or computer.</p><div className="aside-stats"><span><LockKeyhole/> Protected sign-in</span><span><Globe2/> Multi-language portal</span></div></div><form className="auth-card" onSubmit={submit}><div className="section-label">{page==='signup'?'NEW CLIENT':'CLIENT ACCESS'}</div><h2>{page==='signup'?t.signup:t.login}</h2><p className="muted">{page==='signup'?'Create your secure client account.':'Sign in to continue to your dashboard.'}</p>{page==='signup'&&<Field label={t.fullName} name="fullName" value={form.fullName} onChange={update} placeholder="Your full name"/>}<Field label={t.email} name="email" type="email" value={form.email} onChange={update} placeholder="name@example.com"/><Field label={t.password} name="password" type="password" value={form.password} onChange={update} placeholder="At least 8 characters"/>{page==='signup'&&<Field label={t.confirm} name="confirm" type="password" value={form.confirm} onChange={update} placeholder="Repeat password"/>}<button className="gold-btn full" disabled={busy}>{busy?'Please wait…':page==='signup'?t.create:t.signIn}<ArrowUpRight size={18}/></button>{notice&&<div className="notice" role="status">{notice}</div>}<p className="switch-auth">{page==='signup'?'Already registered?':'New to the hub?'} <button type="button" onClick={()=>go(page==='signup'?'login':'signup')}>{page==='signup'?t.login:t.signup}</button></p>{!isSupabaseConfigured&&<p className="config-hint">{t.noConfig}</p>}</form></main>}
 
-    {page==='dashboard' && profileLoading ? <main className="dashboard"><p>Loading your account...</p></main> : page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div>{notice && <div className="notice">{notice}</div>}<div className="dash-grid"><div className="dash-card wide"><span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>{profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
+    {page==='dashboard' && profileLoading ? <main className="dashboard"><p>Loading your account...</p></main> : page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div>{notice && <div className="notice">{notice}</div>}<div className="dash-grid"><div className="dash-card wide"><span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>
+
+<div className="dash-card wide">
+  <h2>Make a Deposit</h2>
+  <p className="muted">Submit a deposit request for administrator verification.</p>
+
+  <form onSubmit={submitDeposit}>
+    <label>Deposit Amount (USD)</label>
+    <input
+      type="number"
+      min="0.01"
+      step="0.01"
+      value={depositAmount}
+      onChange={e => setDepositAmount(e.target.value)}
+      placeholder="Enter amount"
+      required
+    />
+
+    <label>Currency</label>
+    <select
+      value={depositCurrency}
+      onChange={e => setDepositCurrency(e.target.value)}
+    >
+      <option value="USD">USD</option>
+    </select>
+
+    <label>Payment Method</label>
+    <select
+      value={depositMethod}
+      onChange={e => setDepositMethod(e.target.value)}
+    >
+      <option value="bank_transfer">Bank Transfer</option>
+      <option value="card">Card</option>
+      <option value="crypto">Cryptocurrency</option>
+    </select>
+
+    <label>Payment Reference (optional)</label>
+    <input
+      value={depositReference}
+      onChange={e => setDepositReference(e.target.value)}
+      placeholder="Enter transaction reference"
+    />
+
+    <button type="submit" className="gold-btn">
+      Submit Deposit Request
+    </button>
+  </form>
+
+  {depositNotice && <p className="notice">{depositNotice}</p>}
+</div>
+
+{profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
         {page==='admin' && <main className="simple-page">
   <div className="eyebrow">ADMINISTRATION</div>
   <h1>Admin Panel</h1>
