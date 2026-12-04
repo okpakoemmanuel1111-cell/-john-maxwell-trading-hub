@@ -12,6 +12,9 @@ export default function App() {
   const [profile,setProfile] = useState(null);
   const [clients, setClients] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
+  const [adminClientBalances, setAdminClientBalances] = useState([]);
+const [adminBalancesLoading, setAdminBalancesLoading] = useState(false);
+const [adminBalancesError, setAdminBalancesError] = useState('');
   const [creditAmount, setCreditAmount] = useState('');
 const [creditCurrency, setCreditCurrency] = useState('USD');
 const [creditReason, setCreditReason] = useState('');
