@@ -380,7 +380,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   }
 
   if (status === 'approved') {
-    alert('Starting approval...');
+    alert('APPROVAL SUCCESS');
 
     const { error } = await supabase.rpc(
       'approve_withdrawal_request',
