@@ -981,7 +981,12 @@ alert('APPROVAL SUCCESS');
 
         <button className="gold-btn" onClick={creditClientBalance}>
           Credit Client Account
-        </button>
+        <button
+  className="gold-btn"
+  onClick={testEmailNotification}
+>
+  Send Test Email
+</button>
       </>
     )}
 
