@@ -297,7 +297,84 @@ const [clientsError, setClientsError] = useState('');
     </div>
   ))}
 </div>
+{profile?.role !== 'admin' && (
+  <div className="dash-card wide">
+    <h2>Request a Withdrawal</h2>
+    <p className="muted">Submit a withdrawal request for administrator review.</p>
 
+    <form onSubmit={submitWithdrawal}>
+      <label>Withdrawal Amount</label>
+      <input
+        type="number"
+        min="0.01"
+        step="0.01"
+        value={withdrawalAmount}
+        onChange={e => setWithdrawalAmount(e.target.value)}
+        placeholder="Enter amount"
+        required
+      />
+
+      <label>Currency</label>
+      <select
+        value={withdrawalCurrency}
+        onChange={e => setWithdrawalCurrency(e.target.value)}
+      >
+        <option value="USD">USD - US Dollar ($)</option>
+        <option value="BRL">BRL - Brazilian Real (R$)</option>
+        <option value="EUR">EUR - Euro (€)</option>
+        <option value="GBP">GBP - British Pound (£)</option>
+        <option value="NGN">NGN - Nigerian Naira (₦)</option>
+      </select>
+
+      <label>Payment Method</label>
+      <select
+        value={withdrawalMethod}
+        onChange={e => setWithdrawalMethod(e.target.value)}
+      >
+        <option value="bank_transfer">Bank Transfer</option>
+        <option value="crypto">Cryptocurrency</option>
+      </select>
+
+      <label>Bank Account or Crypto Wallet Details</label>
+      <textarea
+        value={withdrawalDetails}
+        onChange={e => setWithdrawalDetails(e.target.value)}
+        placeholder="Enter your bank account or wallet details"
+        required
+      />
+
+      <button type="submit" className="gold-btn">
+        Submit Withdrawal Request
+      </button>
+    </form>
+
+    {withdrawalNotice && (
+      <p className="notice">{withdrawalNotice}</p>
+    )}
+  </div>
+)}
+      {profile?.role !== 'admin' && (
+  <div className="dash-card wide">
+    <h2>Withdrawal History</h2>
+    <p className="muted">Track the status of your withdrawal requests.</p>
+
+    {withdrawalsLoading && <p>Loading withdrawal history...</p>}
+
+    {!withdrawalsLoading && withdrawals.length === 0 && (
+      <p>No withdrawal requests yet.</p>
+    )}
+
+    {withdrawals.map(withdrawal => (
+      <div className="client-row" key={withdrawal.id}>
+        <h3>{withdrawal.amount} {withdrawal.currency}</h3>
+        <p>Payment Method: {withdrawal.payment_method}</p>
+        <p>Payment Details: {withdrawal.payment_details}</p>
+        <p>Submitted: {new Date(withdrawal.created_at).toLocaleDateString()}</p>
+        <p>Status: {withdrawal.status}</p>
+      </div>
+    ))}
+  </div>
+)}
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
         {page==='admin' && <main className="simple-page">
   <div className="eyebrow">ADMINISTRATION</div>
