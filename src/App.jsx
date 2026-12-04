@@ -277,6 +277,26 @@ const [clientsError, setClientsError] = useState('');
 
   {depositNotice && <p className="notice">{depositNotice}</p>}
 </div>
+      <div className="dash-card wide">
+  <h2>Deposit History</h2>
+  <p className="muted">Track the status of your deposit requests.</p>
+
+  {depositsLoading && <p>Loading deposit history...</p>}
+
+  {!depositsLoading && deposits.length === 0 && (
+    <p>No deposit history yet.</p>
+  )}
+
+  {deposits.map(deposit => (
+    <div className="client-row" key={deposit.id}>
+      <h3>{deposit.amount} {deposit.currency}</h3>
+      <p>Payment Method: {deposit.payment_method}</p>
+      <p>Reference: {deposit.payment_reference || 'Not provided'}</p>
+      <p>Submitted: {new Date(deposit.created_at).toLocaleDateString()}</p>
+      <p>Status: {deposit.status}</p>
+    </div>
+  ))}
+</div>
 
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
         {page==='admin' && <main className="simple-page">
