@@ -198,7 +198,11 @@ const [clientsError, setClientsError] = useState('');
       value={depositCurrency}
       onChange={e => setDepositCurrency(e.target.value)}
     >
-      <option value="USD">USD</option>
+      <option value="USD">USD - US Dollar ($)</option>
+<option value="BRL">BRL - Brazilian Real (R$)</option>
+<option value="EUR">EUR - Euro (€)</option>
+<option value="GBP">GBP - British Pound (£)</option>
+<option value="NGN">NGN - Nigerian Naira (₦)</option>
     </select>
 
     <label>Payment Method</label>
