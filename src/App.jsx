@@ -166,7 +166,7 @@ const [clientsError, setClientsError] = useState('');
       .eq('user_id', session.user.id);
 
     if (error) {
-      console.error('Balance loading error:', error.message);
+      console.log('Balance loading error:', error);
     } else {
       setBalances(data || []);
     }
