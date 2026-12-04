@@ -355,6 +355,10 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       'approve_withdrawal_request',
       { p_withdrawal_id: withdrawalId }
     );
+    if (error) {
+  setWithdrawalNotice(error.message);
+  return;
+    }
 
     if (error) {
       setWithdrawalNotice(error.message);
