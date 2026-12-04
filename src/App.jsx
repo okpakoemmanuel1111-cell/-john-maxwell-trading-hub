@@ -451,6 +451,29 @@ async function creditClientBalance() {
   setCreditAmount('');
   setCreditReason('');
 }
+  async function loadAdminClientBalances() {
+  if (profile?.role !== 'admin' || !selectedClient) {
+    setAdminClientBalances([]);
+    return;
+  }
+
+  setAdminBalancesLoading(true);
+  setAdminBalancesError('');
+
+  const { data, error } = await supabase
+    .from('balances')
+    .select('*')
+    .eq('user_id', selectedClient.id);
+
+  if (error) {
+    setAdminClientBalances([]);
+    setAdminBalancesError(error.message);
+  } else {
+    setAdminClientBalances(data || []);
+  }
+
+  setAdminBalancesLoading(false);
+  }
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
