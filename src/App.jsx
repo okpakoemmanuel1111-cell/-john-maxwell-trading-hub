@@ -28,6 +28,27 @@ const [withdrawalMethod, setWithdrawalMethod] = useState('bank_transfer');
 const [withdrawalDetails, setWithdrawalDetails] = useState('');
 const [withdrawalNotice, setWithdrawalNotice] = useState('');
 const [withdrawals, setWithdrawals] = useState([]);
+  const updateWithdrawalStatus = async (withdrawalId, newStatus) => {
+  const { error } = await supabase
+    .from('withdrawals')
+    .update({ status: newStatus })
+    .eq('id', withdrawalId);
+
+  if (error) {
+    alert('Error updating withdrawal: ' + error.message);
+    return;
+  }
+
+  setWithdrawals(prev =>
+    prev.map(item =>
+      item.id === withdrawalId
+        ? { ...item, status: newStatus }
+        : item
+    )
+  );
+
+  alert('Withdrawal ' + newStatus + ' successfully.');
+};
 const [withdrawalsLoading, setWithdrawalsLoading] = useState(false);
 const [clientsLoading, setClientsLoading] = useState(false);
 const [clientsError, setClientsError] = useState('');
