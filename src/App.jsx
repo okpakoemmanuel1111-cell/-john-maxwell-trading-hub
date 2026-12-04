@@ -180,6 +180,36 @@ const [clientsError, setClientsError] = useState('');
   loadClientWithdrawals();
 }, [page, session, profile]);
   useEffect(() => {
+  async function loadClientTransactions() {
+    if (
+      page !== 'dashboard' ||
+      !session?.user ||
+      profile?.role !== 'client'
+    ) {
+      return;
+    }
+
+    setTransactionsLoading(true);
+
+    const { data, error } = await supabase
+      .from('transactions')
+      .select('*')
+      .eq('user_id', session.user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Transaction history error:', error.message);
+      setTransactions([]);
+    } else {
+      setTransactions(data || []);
+    }
+
+    setTransactionsLoading(false);
+  }
+
+  loadClientTransactions();
+}, [page, session, profile]);
+  useEffect(() => {
   async function loadClientBalances() {
     if (
       page !== 'dashboard' ||
