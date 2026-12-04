@@ -224,31 +224,7 @@ const [clientsError, setClientsError] = useState('');
   setDepositReference('');
   }
 
-  async function updateDepositStatus(depositId, status) async function updateWithdrawalStatus(withdrawalId, status) {
-  if (!session?.user || profile?.role !== 'admin') return;
-
-  const { data, error } = await supabase
-    .from('withdrawal_requests')
-    .update({
-      status,
-      reviewed_by: session.user.id,
-      reviewed_at: new Date().toISOString()
-    })
-    .eq('id', withdrawalId)
-    .select()
-    .single();
-
-  if (error) {
-    setWithdrawalNotice(error.message);
-    return;
-  }
-
-  setWithdrawals(current =>
-    current.map(withdrawal =>
-      withdrawal.id === withdrawalId ? data : withdrawal
-    )
-  );
-  }{
+  async function updateDepositStatus(depositId, status) {
   if (!session?.user || profile?.role !== 'admin') return;
 
   const { data, error } = await supabase
@@ -272,7 +248,33 @@ const [clientsError, setClientsError] = useState('');
       deposit.id === depositId ? data : deposit
     )
   );
+}
+
+async function updateWithdrawalStatus(withdrawalId, status) {
+  if (!session?.user || profile?.role !== 'admin') return;
+
+  const { data, error } = await supabase
+    .from('withdrawal_requests')
+    .update({
+      status: status,
+      reviewed_by: session.user.id,
+      reviewed_at: new Date().toISOString()
+    })
+    .eq('id', withdrawalId)
+    .select()
+    .single();
+
+  if (error) {
+    setWithdrawalNotice(error.message);
+    return;
   }
+
+  setWithdrawals(current =>
+    current.map(withdrawal =>
+      withdrawal.id === withdrawalId ? data : withdrawal
+    )
+  );
+}
 
   const update = e => setForm({...form,[e.target.name]:e.target.value});
   async function submit(e) {
