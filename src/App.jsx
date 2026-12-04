@@ -121,6 +121,33 @@ const [clientsError, setClientsError] = useState('');
 
   loadDeposits();
 }, [page, profile]);
+  useEffect(() => {
+  async function loadClientWithdrawals() {
+    if (
+      page !== 'dashboard' ||
+      !session?.user ||
+      profile?.role === 'admin'
+    ) return;
+
+    setWithdrawalsLoading(true);
+
+    const { data, error } = await supabase
+      .from('withdrawal_requests')
+      .select('*')
+      .eq('user_id', session.user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Withdrawal history error:', error.message);
+    } else {
+      setWithdrawals(data || []);
+    }
+
+    setWithdrawalsLoading(false);
+  }
+
+  loadClientWithdrawals();
+}, [page, session, profile]);
   async function submitDeposit(e) {
   e.preventDefault();
   setDepositNotice('');
