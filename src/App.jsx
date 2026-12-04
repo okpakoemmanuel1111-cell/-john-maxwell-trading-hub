@@ -125,6 +125,32 @@ const [clientsError, setClientsError] = useState('');
   loadDeposits();
 }, [page, profile]);
   useEffect(() => {
+  async function loadClientDeposits() {
+    if (page !== 'dashboard' || !session?.user || profile?.role !== 'client') {
+      return;
+    }
+
+    setDepositsLoading(true);
+
+    const { data, error } = await supabase
+      .from('deposit_requests')
+      .select('*')
+      .eq('user_id', session.user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error loading client deposits:', error.message);
+      setDeposits([]);
+    } else {
+      setDeposits(data || []);
+    }
+
+    setDepositsLoading(false);
+  }
+
+  loadClientDeposits();
+}, [page, session, profile]);
+  useEffect(() => {
   async function loadClientWithdrawals() {
     if (
       page !== 'dashboard' ||
