@@ -454,6 +454,29 @@ async function creditClientBalance() {
   setCreditAmount('');
   setCreditReason('');
 }
+  
+async function testEmailNotification() {
+  setCreditNotice('Sending test email...');
+
+  const { data, error } = await supabase.functions.invoke(
+    'Send-Email-',
+    {
+      body: {
+        to: 'okpakoemmanuel1111@gmail.com',
+        subject: 'John Maxwell Trading Hub - Email Test',
+        html: '<h2>Email test successful</h2><p>Your email notification system is working.</p>'
+      }
+    }
+  );
+
+  if (error) {
+    setCreditNotice('Email failed: ' + error.message);
+    return;
+  }
+
+  setCreditNotice('Email request sent. Check your inbox.');
+}
+  
   async function loadAdminClientBalances() {
   if (profile?.role !== 'admin' || !selectedClient) {
     setAdminClientBalances([]);
