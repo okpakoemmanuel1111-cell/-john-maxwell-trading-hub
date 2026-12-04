@@ -362,9 +362,11 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     );
 
     if (error) {
-      setWithdrawalNotice('Approval failed: ' + error.message);
-      return;
-    }
+  alert('APPROVAL ERROR: ' + error.message);
+  return;
+}
+
+alert('APPROVAL SUCCESS');
 
     const { data, error: fetchError } = await supabase
       .from('withdrawal_requests')
