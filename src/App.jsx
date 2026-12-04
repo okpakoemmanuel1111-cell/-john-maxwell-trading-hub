@@ -148,6 +148,28 @@ const [clientsError, setClientsError] = useState('');
 
   loadClientWithdrawals();
 }, [page, session, profile]);
+  useEffect(() => {
+  async function loadAdminWithdrawals() {
+    if (page !== 'admin' || profile?.role !== 'admin') return;
+
+    setWithdrawalsLoading(true);
+
+    const { data, error } = await supabase
+      .from('withdrawal_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Admin withdrawal loading error:', error.message);
+    } else {
+      setWithdrawals(data || []);
+    }
+
+    setWithdrawalsLoading(false);
+  }
+
+  loadAdminWithdrawals();
+}, [page, profile]);
   async function submitWithdrawal(e) {
   e.preventDefault();
   setWithdrawalNotice('');
