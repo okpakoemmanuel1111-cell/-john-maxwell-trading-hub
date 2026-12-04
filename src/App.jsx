@@ -567,6 +567,44 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   ))}
 </div>
 </main>}
+    <div className="dash-card">
+  <h2>Withdrawal Requests</h2>
+  <p className="muted">Review and manage client withdrawal requests.</p>
+
+  {withdrawalsLoading && <p>Loading withdrawals...</p>}
+
+  {!withdrawalsLoading && withdrawals.length === 0 && (
+    <p>No withdrawal requests yet.</p>
+  )}
+
+  {withdrawals.map(withdrawal => (
+    <div className="client-row" key={withdrawal.id}>
+      <h3>{withdrawal.amount} {withdrawal.currency}</h3>
+      <p>Payment Method: {withdrawal.payment_method}</p>
+      <p>Payment Details: {withdrawal.payment_details}</p>
+      <p>Status: {withdrawal.status}</p>
+      <p>Submitted: {new Date(withdrawal.created_at).toLocaleDateString()}</p>
+
+      {withdrawal.status === 'pending' && (
+        <div className="action-row">
+          <button
+            className="gold-btn"
+            onClick={() => updateWithdrawalStatus(withdrawal.id, 'approved')}
+          >
+            Approve
+          </button>
+
+          <button
+            className="outline-btn"
+            onClick={() => updateWithdrawalStatus(withdrawal.id, 'rejected')}
+          >
+            Reject
+          </button>
+        </div>
+      )}
+    </div>
+  ))}
+</div>
   
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
