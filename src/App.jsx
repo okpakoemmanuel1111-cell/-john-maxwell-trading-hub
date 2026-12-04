@@ -12,6 +12,10 @@ export default function App() {
   const [profile,setProfile] = useState(null);
   const [clients, setClients] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
+  const [creditAmount, setCreditAmount] = useState('');
+const [creditCurrency, setCreditCurrency] = useState('USD');
+const [creditReason, setCreditReason] = useState('');
+const [creditNotice, setCreditNotice] = useState('');
   const [depositAmount, setDepositAmount] = useState('');
 const [depositCurrency, setDepositCurrency] = useState('USD');
 const [depositMethod, setDepositMethod] = useState('bank_transfer');
