@@ -245,6 +245,9 @@ const [clientsError, setClientsError] = useState('');
   loadClientBalances();
 }, [page, session, profile]);
   useEffect(() => {
+  loadAdminClientBalances();
+}, [selectedClient, profile]);
+  useEffect(() => {
   async function loadAdminWithdrawals() {
     if (page !== 'admin' || profile?.role !== 'admin') return;
 
