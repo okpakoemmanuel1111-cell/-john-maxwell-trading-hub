@@ -278,7 +278,17 @@ const [clientsError, setClientsError] = useState('');
   }
 
   async function updateDepositStatus(depositId, status) {
-  if (!session?.user || profile?.role !== 'admin') return;
+  if (!session?.user) {
+  setWithdrawalNotice('You must be logged in.');
+  return;
+}
+
+if (profile?.role !== 'admin') {
+  setWithdrawalNotice('Administrator access required.');
+  return;
+}
+
+setWithdrawalNotice('Processing withdrawal...');
 
   if (status === 'approved') {
     const { error } = await supabase.rpc(
