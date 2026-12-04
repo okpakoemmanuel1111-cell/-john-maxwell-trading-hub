@@ -702,6 +702,34 @@ alert('APPROVAL SUCCESS');
     ))}
   </div>
 )}
+      {profile?.role !== 'admin' && (
+  <div className="dash-card wide">
+    <h2>Transaction History</h2>
+    <p className="muted">
+      View your approved deposits and withdrawals.
+    </p>
+
+    {transactionsLoading && <p>Loading transactions...</p>}
+
+    {!transactionsLoading && transactions.length === 0 && (
+      <p>No transactions yet.</p>
+    )}
+
+    {transactions.map(transaction => (
+      <div className="client-row" key={transaction.id}>
+        <h3>
+          {transaction.type === 'deposit' ? 'Deposit' : 'Withdrawal'}
+          {' — '}
+          {transaction.amount} {transaction.currency}
+        </h3>
+        <p>{transaction.description}</p>
+        <p>
+          Date: {new Date(transaction.created_at).toLocaleDateString()}
+        </p>
+      </div>
+    ))}
+  </div>
+)}
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
         {page==='admin' && <main className="simple-page">
   <div className="eyebrow">ADMINISTRATION</div>
