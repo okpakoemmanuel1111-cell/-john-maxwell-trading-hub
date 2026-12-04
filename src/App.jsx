@@ -704,6 +704,32 @@ alert('APPROVAL SUCCESS');
 )}
       {profile?.role !== 'admin' && (
   <div className="dash-card wide">
+    <div className="client-row">
+  <h3>Transaction Summary</h3>
+
+  {['USD', 'BRL'].map(currency => {
+    const currencyTransactions = transactions.filter(
+      transaction => transaction.currency === currency
+    );
+
+    const totalDeposits = currencyTransactions
+      .filter(transaction => transaction.type === 'deposit')
+      .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
+
+    const totalWithdrawals = currencyTransactions
+      .filter(transaction => transaction.type === 'withdrawal')
+      .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
+
+    return (
+      <div key={currency}>
+        <h3>{currency}</h3>
+        <p>Total Deposits: {totalDeposits.toFixed(2)}</p>
+        <p>Total Withdrawals: {totalWithdrawals.toFixed(2)}</p>
+        <p>Net Amount: {(totalDeposits - totalWithdrawals).toFixed(2)}</p>
+      </div>
+    );
+  })}
+</div>
     <h2>Transaction History</h2>
     <p className="muted">
       View your approved deposits and withdrawals.
