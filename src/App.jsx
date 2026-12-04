@@ -151,6 +151,32 @@ const [clientsError, setClientsError] = useState('');
   loadClientWithdrawals();
 }, [page, session, profile]);
   useEffect(() => {
+  async function loadClientBalances() {
+    if (
+      page !== 'dashboard' ||
+      !session?.user ||
+      profile?.role === 'admin'
+    ) return;
+
+    setBalancesLoading(true);
+
+    const { data, error } = await supabase
+      .from('balances')
+      .select('*')
+      .eq('user_id', session.user.id);
+
+    if (error) {
+      console.error('Balance loading error:', error.message);
+    } else {
+      setBalances(data || []);
+    }
+
+    setBalancesLoading(false);
+  }
+
+  loadClientBalances();
+}, [page, session, profile]);
+  useEffect(() => {
   async function loadAdminWithdrawals() {
     if (page !== 'admin' || profile?.role !== 'admin') return;
 
