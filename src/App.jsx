@@ -3,7 +3,7 @@ import { supabase, isSupabaseConfigured } from './supabase';
 import { translations } from './translations';
 import { ShieldCheck, TrendingUp, Globe2, ArrowUpRight, LockKeyhole, Menu, X, LayoutDashboard, CircleHelp, LogOut, UserRound, Activity } from 'lucide-react';
 
-const languages =import [{code:'en',label:'English'},{code:'pt',label:'Português'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'}];
+const languages = [{code:'en',label:'English'},{code:'pt',label:'Português'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'}];
 
 export default function App() {
   const [lang,setLang] = useState('en');
