@@ -445,6 +445,11 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     {page==='dashboard' && profileLoading ? <main className="dashboard"><p>Loading your account...</p></main> : page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div>{notice && <div className="notice">{notice}</div>}<div className="dash-grid"><div className="dash-card wide"><span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>
 <div className="dash-card wide">
   <h2>My Account Balances</h2>
+  {balanceError && (
+  <p style={{color: 'red'}}>
+    Balance error: {balanceError}
+  </p>
+)}
 
   {balancesLoading && <p>Loading balances...</p>}
 
