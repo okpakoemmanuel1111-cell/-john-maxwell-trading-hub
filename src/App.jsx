@@ -20,6 +20,7 @@ const [depositNotice, setDepositNotice] = useState('');
 const [deposits, setDeposits] = useState([]);
   const [balances, setBalances] = useState([]);
 const [balancesLoading, setBalancesLoading] = useState(false);
+  const [balanceError, setBalanceError] = useState('');
 const [depositsLoading, setDepositsLoading] = useState(false);
   const [withdrawalAmount, setWithdrawalAmount] = useState('');
 const [withdrawalCurrency, setWithdrawalCurrency] = useState('USD');
