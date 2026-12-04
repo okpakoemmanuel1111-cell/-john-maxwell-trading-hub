@@ -346,47 +346,23 @@ setWithdrawalNotice('Processing withdrawal...');
   );
   }
 
+
 async function updateWithdrawalStatus(withdrawalId, status) {
-  if (!session?.user || profile?.role !== 'admin') return;
+  if (!session?.user || profile?.role !== 'admin') {
+    setWithdrawalNotice('Administrator access required.');
+    return;
+  }
 
   if (status === 'approved') {
-  alert('Calling Supabase approval function...');
+    setWithdrawalNotice('Processing approval...');
 
-  const { error } = await supabase.rpc(
-    'approve_withdrawal_request',
-    { p_withdrawal_id: withdrawalId }
-  );
-
-  alert(error ? 'RPC ERROR: ' + error.message : 'RPC SUCCESS');
-
-  if (error) {
-    setWithdrawalNotice(error.message);
-    return;
-  }
-
-  const { data, error: fetchError } = await supabase
-    .from('withdrawal_requests')
-    .select('*')
-    .eq('id', withdrawalId)
-    .single();
-
-  if (fetchError) {
-    setWithdrawalNotice(fetchError.message);
-    return;
-  }
-
-  setWithdrawals(current =>
-    current.map(withdrawal =>
-      withdrawal.id === withdrawalId ? data : withdrawal
-    )
-  );
-
-  setWithdrawalNotice('Withdrawal approved and balance deducted.');
-  return;
-  }
+    const { error } = await supabase.rpc(
+      'approve_withdrawal_request',
+      { p_withdrawal_id: withdrawalId }
+    );
 
     if (error) {
-      setWithdrawalNotice(error.message);
+      setWithdrawalNotice('Approval failed: ' + error.message);
       return;
     }
 
@@ -411,29 +387,34 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     return;
   }
 
-  const { data, error } = await supabase
-    .from('withdrawal_requests')
-    .update({
-      status: 'rejected',
-      reviewed_by: session.user.id,
-      reviewed_at: new Date().toISOString()
-    })
-    .eq('id', withdrawalId)
-    .eq('status', 'pending')
-    .select()
-    .single();
+  if (status === 'rejected') {
+    const { data, error } = await supabase
+      .from('withdrawal_requests')
+      .update({
+        status: 'rejected',
+        reviewed_by: session.user.id,
+        reviewed_at: new Date().toISOString()
+      })
+      .eq('id', withdrawalId)
+      .eq('status', 'pending')
+      .select()
+      .single();
 
-  if (error) {
-    setWithdrawalNotice(error.message);
-    return;
+    if (error) {
+      setWithdrawalNotice('Rejection failed: ' + error.message);
+      return;
+    }
+
+    setWithdrawals(current =>
+      current.map(withdrawal =>
+        withdrawal.id === withdrawalId ? data : withdrawal
+      )
+    );
+
+    setWithdrawalNotice('Withdrawal rejected successfully.');
   }
-
-  setWithdrawals(current =>
-    current.map(withdrawal =>
-      withdrawal.id === withdrawalId ? data : withdrawal
-    )
-  );
 }
+  
 
   const update = e => setForm({...form,[e.target.name]:e.target.value});
   async function submit(e) {
