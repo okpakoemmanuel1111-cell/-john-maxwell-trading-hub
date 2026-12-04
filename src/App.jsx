@@ -865,6 +865,55 @@ alert('APPROVAL SUCCESS');
 )}
   </div>
 
+  <div className="dash-card wide">
+    <h2>Credit Client Balance</h2>
+
+    {!selectedClient && (
+      <p>Select a client using View Details above before adding credit.</p>
+    )}
+
+    {selectedClient && (
+      <>
+        <p>
+          Selected Client: {selectedClient.full_name || 'Unnamed client'}
+        </p>
+
+        <label>Credit Amount</label>
+        <input
+          type="number"
+          min="0.01"
+          step="0.01"
+          value={creditAmount}
+          onChange={e => setCreditAmount(e.target.value)}
+          placeholder="Enter amount"
+        />
+
+        <label>Currency</label>
+        <select
+          value={creditCurrency}
+          onChange={e => setCreditCurrency(e.target.value)}
+        >
+          <option value="USD">USD</option>
+          <option value="BRL">BRL</option>
+          <option value="TEST">TEST</option>
+        </select>
+
+        <label>Reason for Credit</label>
+        <input
+          value={creditReason}
+          onChange={e => setCreditReason(e.target.value)}
+          placeholder="Enter reason"
+        />
+
+        <button className="gold-btn" onClick={creditClientBalance}>
+          Credit Client Account
+        </button>
+      </>
+    )}
+
+    {creditNotice && <p>{creditNotice}</p>}
+  </div>
+
   <button className="outline-btn" onClick={() => go('dashboard')}>
     Back to dashboard
   </button>
