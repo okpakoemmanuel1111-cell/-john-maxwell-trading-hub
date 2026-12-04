@@ -350,15 +350,40 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') return;
 
   if (status === 'approved') {
-    const { error } = await supabase.rpc(
-      alert('Calling Supabase approval function...');
-      'approve_withdrawal_request',
-      { p_withdrawal_id: withdrawalId }
-    );
-    if (error) {
-  setWithdrawalNotice(error.message);
+  alert('Calling Supabase approval function...');
+
+  const { error } = await supabase.rpc(
+    'approve_withdrawal_request',
+    { p_withdrawal_id: withdrawalId }
+  );
+
+  alert(error ? 'RPC ERROR: ' + error.message : 'RPC SUCCESS');
+
+  if (error) {
+    setWithdrawalNotice(error.message);
+    return;
+  }
+
+  const { data, error: fetchError } = await supabase
+    .from('withdrawal_requests')
+    .select('*')
+    .eq('id', withdrawalId)
+    .single();
+
+  if (fetchError) {
+    setWithdrawalNotice(fetchError.message);
+    return;
+  }
+
+  setWithdrawals(current =>
+    current.map(withdrawal =>
+      withdrawal.id === withdrawalId ? data : withdrawal
+    )
+  );
+
+  setWithdrawalNotice('Withdrawal approved and balance deducted.');
   return;
-    }
+  }
 
     if (error) {
       setWithdrawalNotice(error.message);
