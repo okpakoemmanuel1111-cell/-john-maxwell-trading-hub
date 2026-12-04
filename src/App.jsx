@@ -92,6 +92,28 @@ const [clientsError, setClientsError] = useState('');
 
   loadClients();
 }, [page, session, profile]);
+  useEffect(() => {
+  async function loadDeposits() {
+    if (page !== 'admin' || profile?.role !== 'admin') return;
+
+    setDepositsLoading(true);
+
+    const { data, error } = await supabase
+      .from('deposit_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error loading deposits:', error.message);
+    } else {
+      setDeposits(data || []);
+    }
+
+    setDepositsLoading(false);
+  }
+
+  loadDeposits();
+}, [page, profile]);
   async function submitDeposit(e) {
   e.preventDefault();
   setDepositNotice('');
@@ -285,6 +307,25 @@ const [clientsError, setClientsError] = useState('');
   <button className="outline-btn" onClick={() => go('dashboard')}>
     Back to dashboard
   </button>
+          <div className="dash-card wide">
+  <h2>Deposit Requests</h2>
+  <p className="muted">Review client deposit requests.</p>
+
+  {depositsLoading && <p>Loading deposits...</p>}
+
+  {!depositsLoading && deposits.length === 0 && (
+    <p>No deposit requests yet.</p>
+  )}
+
+  {deposits.map(deposit => (
+    <div className="client-row" key={deposit.id}>
+      <h3>{deposit.amount} {deposit.currency}</h3>
+      <p>Payment Method: {deposit.payment_method}</p>
+      <p>Reference: {deposit.payment_reference || 'Not provided'}</p>
+      <p>Status: {deposit.status}</p>
+    </div>
+  ))}
+</div>
 </main>}
   
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
