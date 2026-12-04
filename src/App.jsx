@@ -408,7 +408,46 @@ setDepositNotice('Processing deposit...');
   );
   }
 
+async function creditClientBalance() {
+  if (profile?.role !== 'admin') {
+    setCreditNotice('Administrator access required.');
+    return;
+  }
 
+  if (!selectedClient) {
+    setCreditNotice('Please select a client.');
+    return;
+  }
+
+  if (!creditAmount || Number(creditAmount) <= 0) {
+    setCreditNotice('Enter a valid amount.');
+    return;
+  }
+
+  if (!creditReason.trim()) {
+    setCreditNotice('Please enter a reason.');
+    return;
+  }
+
+  setCreditNotice('Processing credit...');
+
+  const { error } = await supabase.rpc('admin_credit_balance', {
+    p_user_id: selectedClient.id,
+    p_amount: Number(creditAmount),
+    p_currency: creditCurrency,
+    p_reason: creditReason.trim()
+  });
+
+  if (error) {
+    setCreditNotice('Credit failed: ' + error.message);
+    return;
+  }
+
+  setCreditNotice('Client balance credited successfully.');
+
+  setCreditAmount('');
+  setCreditReason('');
+}
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
