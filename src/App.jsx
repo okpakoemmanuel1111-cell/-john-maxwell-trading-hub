@@ -603,9 +603,9 @@ async function updateWithdrawalStatus(withdrawalId, status) {
         </div>
       )}
     </div>
-  ))}
+    ))}
 </div>
-    </main>}
+</main>}
   
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
