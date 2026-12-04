@@ -347,11 +347,11 @@ setWithdrawalNotice('Processing withdrawal...');
   }
 
 async function updateWithdrawalStatus(withdrawalId, status) {
-  alert('Withdrawal function is running');
   if (!session?.user || profile?.role !== 'admin') return;
 
   if (status === 'approved') {
     const { error } = await supabase.rpc(
+      alert('Calling Supabase approval function...');
       'approve_withdrawal_request',
       { p_withdrawal_id: withdrawalId }
     );
