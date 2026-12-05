@@ -526,25 +526,25 @@ async function testEmailNotification() {
 
   setAdminBalancesLoading(false);
   }
+
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
     return;
   }
 
+  let updatedWithdrawal;
+
   if (status === 'approved') {
-    
     const { error } = await supabase.rpc(
       'approve_withdrawal_request',
       { p_withdrawal_id: withdrawalId }
     );
 
     if (error) {
-  setWithdrawalNotice('Approval failed: ' + error.message);
-  return;
+      setWithdrawalNotice('Approval failed: ' + error.message);
+      return;
     }
-
-alert('APPROVAL SUCCESS');
 
     const { data, error: fetchError } = await supabase
       .from('withdrawal_requests')
@@ -557,17 +557,9 @@ alert('APPROVAL SUCCESS');
       return;
     }
 
-    setWithdrawals(current =>
-      current.map(withdrawal =>
-        withdrawal.id === withdrawalId ? data : withdrawal
-      )
-    );
+    updatedWithdrawal = data;
 
-    setWithdrawalNotice('Withdrawal approved and balance deducted.');
-    return;
-  }
-
-  if (status === 'rejected') {
+  } else if (status === 'rejected') {
     const { data, error } = await supabase
       .from('withdrawal_requests')
       .update({
@@ -585,15 +577,46 @@ alert('APPROVAL SUCCESS');
       return;
     }
 
-    setWithdrawals(current =>
-      current.map(withdrawal =>
-        withdrawal.id === withdrawalId ? data : withdrawal
-      )
-    );
+    updatedWithdrawal = data;
 
-    setWithdrawalNotice('Withdrawal rejected successfully.');
+  } else {
+    setWithdrawalNotice('Invalid withdrawal status.');
+    return;
   }
+
+  setWithdrawals(current =>
+    current.map(withdrawal =>
+      withdrawal.id === withdrawalId ? updatedWithdrawal : withdrawal
+    )
+  );
+
+  const emailResult = await supabase.functions.invoke(
+    'send-email',
+    {
+      body: {
+        user_id: updatedWithdrawal.user_id,
+        subject: status === 'approved'
+          ? 'Your withdrawal has been approved'
+          : 'Your withdrawal has been rejected',
+        html: status === 'approved'
+          ? '<h2>Withdrawal Approved</h2><p>Your withdrawal request has been approved and processed.</p><p>Thank you for choosing John Maxwell Trading Hub.</p>'
+          : '<h2>Withdrawal Rejected</h2><p>Unfortunately, your withdrawal request has been rejected. Please contact our support team for assistance.</p>'
+      }
+    }
+  );
+
+  if (emailResult.error || emailResult.data?.error) {
+    setWithdrawalNotice(
+      'Withdrawal ' + status + ' successfully, but email notification failed.'
+    );
+    return;
+  }
+
+  setWithdrawalNotice(
+    'Withdrawal ' + status + ' successfully. Client email notification sent.'
+  );
 }
+  
   
 
   const update = e => setForm({...form,[e.target.name]:e.target.value});
