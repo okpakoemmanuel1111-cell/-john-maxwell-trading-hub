@@ -345,18 +345,21 @@ const [clientsError, setClientsError] = useState('');
   setDepositReference('');
   }
 
-  async function updateDepositStatus(depositId, status) {
+  
+async function updateDepositStatus(depositId, status) {
   if (!session?.user) {
-  setDepositNotice('You must be logged in.');
-  return;
-}
+    setDepositNotice('You must be logged in.');
+    return;
+  }
 
-if (profile?.role !== 'admin') {
-  setDepositNotice('Administrator access required.');
-  return;
-}
+  if (profile?.role !== 'admin') {
+    setDepositNotice('Administrator access required.');
+    return;
+  }
 
-setDepositNotice('Processing deposit...');
+  setDepositNotice('Processing deposit...');
+
+  let updatedDeposit;
 
   if (status === 'approved') {
     const { error } = await supabase.rpc(
@@ -380,39 +383,62 @@ setDepositNotice('Processing deposit...');
       return;
     }
 
-    setDeposits(current =>
-      current.map(deposit =>
-        deposit.id === depositId ? data : deposit
-      )
-    );
+    updatedDeposit = data;
 
-    setDepositNotice('Deposit approved and client balance credited.');
-    return;
-  }
+  } else {
+    const { data, error } = await supabase
+      .from('deposit_requests')
+      .update({
+        status: 'rejected',
+        reviewed_by: session.user.id,
+        reviewed_at: new Date().toISOString()
+      })
+      .eq('id', depositId)
+      .eq('status', 'pending')
+      .select()
+      .single();
 
-  const { data, error } = await supabase
-    .from('deposit_requests')
-    .update({
-      status: 'rejected',
-      reviewed_by: session.user.id,
-      reviewed_at: new Date().toISOString()
-    })
-    .eq('id', depositId)
-    .eq('status', 'pending')
-    .select()
-    .single();
+    if (error) {
+      setDepositNotice(error.message);
+      return;
+    }
 
-  if (error) {
-    setDepositNotice(error.message);
-    return;
+    updatedDeposit = data;
   }
 
   setDeposits(current =>
     current.map(deposit =>
-      deposit.id === depositId ? data : deposit
+      deposit.id === depositId ? updatedDeposit : deposit
     )
   );
+
+  const emailResult = await supabase.functions.invoke(
+    'send-email',
+    {
+      body: {
+        user_id: updatedDeposit.user_id,
+        subject: status === 'approved'
+          ? 'Your deposit has been approved'
+          : 'Your deposit has been rejected',
+        html: status === 'approved'
+          ? '<h2>Deposit Approved</h2><p>Your deposit has been approved and your account balance has been credited.</p><p>Thank you for choosing John Maxwell Trading Hub.</p>'
+          : '<h2>Deposit Rejected</h2><p>Unfortunately, your deposit request has been rejected. Please contact our support team for assistance.</p>'
+      }
+    }
+  );
+
+  if (emailResult.error || emailResult.data?.error) {
+    setDepositNotice(
+      'Deposit ' + status + ' successfully, but email notification failed.'
+    );
+    return;
   }
+
+  setDepositNotice(
+    'Deposit ' + status + ' successfully. Client email notification sent.'
+  );
+    }
+  
 
 async function creditClientBalance() {
   if (profile?.role !== 'admin') {
