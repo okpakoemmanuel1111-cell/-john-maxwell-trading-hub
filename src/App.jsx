@@ -979,19 +979,23 @@ alert('APPROVAL SUCCESS');
           placeholder="Enter reason"
         />
 
-        <button className="gold-btn" onClick={creditClientBalance}>
-          Credit Client Account
-        <button
+        
+<button className="gold-btn" onClick={creditClientBalance}>
+  Credit Client Account
+</button>
+
+<button
   className="gold-btn"
   onClick={testEmailNotification}
 >
   Send Test Email
 </button>
-      </>
-    )}
+</>
+)}
 
-    {creditNotice && <p>{creditNotice}</p>}
-  </div>
+{creditNotice && <p>{creditNotice}</p>}
+</div>
+          
 
   <button className="outline-btn" onClick={() => go('dashboard')}>
     Back to dashboard
