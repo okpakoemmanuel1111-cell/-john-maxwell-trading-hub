@@ -459,7 +459,7 @@ async function testEmailNotification() {
   setCreditNotice('Sending test email...');
 
   const { data, error } = await supabase.functions.invoke(
-    'Send-Email-',
+    'send-email',
     {
       body: {
         to: 'okpakoemmanuel1111@gmail.com',
