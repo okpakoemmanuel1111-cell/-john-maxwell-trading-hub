@@ -440,6 +440,7 @@ async function updateDepositStatus(depositId, status) {
     }
   
 
+
 async function creditClientBalance() {
   if (profile?.role !== 'admin') {
     setCreditNotice('Administrator access required.');
@@ -463,11 +464,15 @@ async function creditClientBalance() {
 
   setCreditNotice('Processing credit...');
 
+  const amount = Number(creditAmount);
+  const currency = creditCurrency;
+  const reason = creditReason.trim();
+
   const { error } = await supabase.rpc('admin_credit_balance', {
     p_user_id: selectedClient.id,
-    p_amount: Number(creditAmount),
-    p_currency: creditCurrency,
-    p_reason: creditReason.trim()
+    p_amount: amount,
+    p_currency: currency,
+    p_reason: reason
   });
 
   if (error) {
@@ -475,11 +480,44 @@ async function creditClientBalance() {
     return;
   }
 
-  setCreditNotice('Client balance credited successfully.');
+  const escapeHtml = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+
+  const emailResult = await supabase.functions.invoke('send-email', {
+    body: {
+      user_id: selectedClient.id,
+      subject: 'Your account balance has been credited',
+      html: `
+        <h2>Account Balance Credited</h2>
+        <p>Your account has received a new credit.</p>
+        <p><strong>Amount:</strong> ${amount.toFixed(2)} ${escapeHtml(currency)}</p>
+        <p><strong>Reason:</strong> ${escapeHtml(reason)}</p>
+        <p>Thank you for choosing John Maxwell Trading Hub.</p>
+      `
+    }
+  });
 
   setCreditAmount('');
   setCreditReason('');
-}
+
+  if (emailResult.error || emailResult.data?.error) {
+    setCreditNotice(
+      'Balance credited successfully, but email notification failed.'
+    );
+    return;
+  }
+
+  setCreditNotice(
+    'Client balance credited successfully. Email notification sent.'
+  );
+          }
+  
   
 async function testEmailNotification() {
   setCreditNotice('Sending test email...');
