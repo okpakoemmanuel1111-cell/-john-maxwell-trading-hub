@@ -87,6 +87,40 @@ const [clientsError, setClientsError] = useState('');
   const [notice,setNotice] = useState('');
   const [mobileOpen,setMobileOpen] = useState(false);
   const [form,setForm] = useState({fullName:'',email:'',password:'',confirm:''});
+  
+async function submitSupportMessage() {
+  if (!session?.user) {
+    setSupportNotice('Please log in to contact support.');
+    return;
+  }
+
+  if (!supportSubject.trim() || !supportMessage.trim()) {
+    setSupportNotice('Please enter a subject and message.');
+    return;
+  }
+
+  setSupportLoading(true);
+  setSupportNotice('');
+
+  const { error } = await supabase
+    .from('support_messages')
+    .insert({
+      user_id: session.user.id,
+      subject: supportSubject.trim(),
+      message: supportMessage.trim()
+    });
+
+  if (error) {
+    setSupportNotice('Message failed: ' + error.message);
+  } else {
+    setSupportNotice('Your message has been sent successfully.');
+    setSupportSubject('');
+    setSupportMessage('');
+  }
+
+  setSupportLoading(false);
+}
+  
   const t = translations[lang];
 
   useEffect(() => {
