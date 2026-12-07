@@ -909,3 +909,80 @@ main.dashboard {
   }
 }
 
+/* MAXWELL TRADE HUB SUPPORT CENTRE */
+
+#client-support {
+  background: #101d35;
+  border: 1px solid rgba(214, 169, 77, 0.3);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 25px;
+  color: #ffffff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+#client-support .eyebrow {
+  color: #d6a94d;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+#client-support h2 {
+  color: #e4b957;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+#client-support .muted {
+  color: #bdc7d6;
+  line-height: 1.7;
+}
+
+#client-support label {
+  display: block;
+  color: #e4b957;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+#client-support input,
+#client-support textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1c2b45;
+  border: 1px solid #394b67;
+  border-radius: 10px;
+  padding: 14px;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+#client-support input:focus,
+#client-support textarea:focus {
+  border-color: #d6a94d;
+  box-shadow: 0 0 0 2px rgba(214, 169, 77, 0.15);
+}
+
+#client-support textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#client-support input::placeholder,
+#client-support textarea::placeholder {
+  color: #9ba9bc;
+}
+
+@media (max-width: 600px) {
+  #client-support {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  #client-support h2 {
+    font-size: 23px;
+  }
+}
+
