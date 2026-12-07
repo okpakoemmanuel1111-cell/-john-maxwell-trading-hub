@@ -1136,7 +1136,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     })}
   </div>
 </div>
-    <h2>Transaction History</h2>
+    <h2 id="client-transactions">Transaction History</h2>
     <p className="muted">
       View your approved deposits and withdrawals.
     </p>
