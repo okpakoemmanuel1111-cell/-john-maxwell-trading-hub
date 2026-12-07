@@ -856,4 +856,56 @@
     margin-bottom: 12px;
   }
   }
-                               
+
+.client-dashboard-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 28px;
+  width: 100%;
+  align-items: start;
+}
+
+.client-dashboard-content {
+  min-width: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.client-sidebar {
+  position: sticky;
+  top: 20px;
+  width: 100%;
+  height: calc(100vh - 40px);
+  border-radius: 14px;
+}
+
+main.dashboard {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.client-overview,
+.dash-card,
+.dash-grid {
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .client-dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .client-sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    width: 100%;
+  }
+
+  main.dashboard {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
