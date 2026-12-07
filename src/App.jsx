@@ -12,6 +12,39 @@ export default function App() {
   const [profile,setProfile] = useState(null);
   const [publicWithdrawals, setPublicWithdrawals] = useState([]);
 const [publicDeposits, setPublicDeposits] = useState([]);
+  useEffect(() => {
+  if (!isSupabaseConfigured) return;
+
+  async function loadPublicTransactions() {
+    const [withdrawalsResult, depositsResult] = await Promise.all([
+      supabase
+        .from('public_profit_withdrawals')
+        .select('*')
+        .order('reviewed_at', { ascending: false })
+        .limit(10),
+
+      supabase
+        .from('public_client_deposits')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(10)
+    ]);
+
+    if (withdrawalsResult.error) {
+      console.error('Public withdrawals:', withdrawalsResult.error);
+    } else {
+      setPublicWithdrawals(withdrawalsResult.data || []);
+    }
+
+    if (depositsResult.error) {
+      console.error('Public deposits:', depositsResult.error);
+    } else {
+      setPublicDeposits(depositsResult.data || []);
+    }
+  }
+
+  loadPublicTransactions();
+}, []);
   const [clients, setClients] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
   const [adminClientBalances, setAdminClientBalances] = useState([]);
