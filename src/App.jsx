@@ -798,6 +798,37 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 
 <div className="dash-grid">
 
+  <div className="dash-card">
+    <span className="section-label">MY ACCOUNTS</span>
+    <h2>{balances.length}</h2>
+    <p className="muted">Active currency balances</p>
+  </div>
+
+  <div className="dash-card">
+    <span className="section-label">DEPOSITS</span>
+    <h2>{deposits.length}</h2>
+    <p className="muted">Total deposit requests</p>
+  </div>
+
+  <div className="dash-card">
+    <span className="section-label">WITHDRAWALS</span>
+    <h2>{withdrawals.length}</h2>
+    <p className="muted">Total withdrawal requests</p>
+  </div>
+
+  <div className="dash-card wide">
+    <span className="section-label">ACCOUNT STATUS</span>
+    <h2>Account Overview</h2>
+    <p className="muted">
+      Your account balances and transaction records are available below.
+    </p>
+    <span className="status-pill">
+      <span/> Account Connected
+    </span>
+  </div>
+
+</div>
+
 <div className="dash-card wide">
   <span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>
 <div className="dash-card wide">
