@@ -796,6 +796,73 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 
     {page==='dashboard' && profileLoading ? <main className="dashboard"><p>Loading your account...</p></main> : page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div>{notice && <div className="notice">{notice}</div>}
 
+<div className="client-overview">
+  <div className="overview-heading">
+    <div>
+      <span className="section-label">TRADING OVERVIEW</span>
+      <h2>Portfolio Performance</h2>
+      <p className="muted">Illustrative trading figures</p>
+    </div>
+    <span className="market-status">Market Overview</span>
+  </div>
+
+  <div className="overview-stats">
+    <div className="overview-stat">
+      <span>Account Equity</span>
+      <h2>$12,850.00</h2>
+      <small>Illustrative figure</small>
+    </div>
+    <div className="overview-stat">
+      <span>Trading Profit</span>
+      <h2>+$1,250.00</h2>
+      <small>Illustrative figure</small>
+    </div>
+    <div className="overview-stat">
+      <span>Open Trades</span>
+      <h2>3</h2>
+      <small>Sample positions</small>
+    </div>
+    <div className="overview-stat">
+      <span>Win Rate</span>
+      <h2>78%</h2>
+      <small>Illustrative figure</small>
+    </div>
+  </div>
+
+  <div className="trading-preview">
+    <div className="trading-preview-heading">
+      <h3>Trading Performance</h3>
+      <span>Illustrative chart</span>
+    </div>
+    <div className="performance-chart">
+      <svg viewBox="0 0 600 190" role="img" aria-label="Illustrative rising performance chart">
+        <path d="M0 155 H600 M0 110 H600 M0 65 H600 M0 20 H600" stroke="rgba(255,255,255,.10)" fill="none"/>
+        <path d="M0 160 L65 140 L120 148 L180 105 L240 118 L300 80 L365 94 L420 55 L480 70 L540 30 L600 15" stroke="#d4af37" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M0 160 L65 140 L120 148 L180 105 L240 118 L300 80 L365 94 L420 55 L480 70 L540 30 L600 15 L600 190 L0 190 Z" fill="rgba(212,175,55,.10)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div className="trading-preview">
+    <div className="trading-preview-heading">
+      <h3>Open Forex Positions</h3>
+      <span>Sample positions</span>
+    </div>
+    <div className="sample-trade">
+      <div><strong>EUR/USD</strong><small>BUY · 0.20 lots</small></div>
+      <div><small>Entry: 1.0820</small><strong className="trade-positive">+$185.00</strong></div>
+    </div>
+    <div className="sample-trade">
+      <div><strong>GBP/USD</strong><small>SELL · 0.10 lots</small></div>
+      <div><small>Entry: 1.2710</small><strong className="trade-positive">+$92.00</strong></div>
+    </div>
+    <div className="sample-trade">
+      <div><strong>USD/JPY</strong><small>BUY · 0.15 lots</small></div>
+      <div><small>Entry: 149.20</small><strong className="trade-negative">-$28.00</strong></div>
+    </div>
+  </div>
+</div>
+  
 <div className="dash-grid">
 
   <div className="dash-card">
