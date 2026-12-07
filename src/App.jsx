@@ -1018,7 +1018,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 </div>
 {profile?.role !== 'admin' && (
   <div className="dash-card wide">
-    <h2>Request a Withdrawal</h2>
+    <div className="dash-card wide" id="client-withdrawals">
     <p className="muted">Submit a withdrawal request for administrator review.</p>
 
     <form onSubmit={submitWithdrawal}>
