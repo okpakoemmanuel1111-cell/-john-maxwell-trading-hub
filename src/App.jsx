@@ -944,7 +944,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     ))}
   </div>
 </div>
-<div className="dash-card wide">
+<div className="dash-card wide" id="client-deposits">
   <h2>Make a Deposit</h2>
   <p className="muted">Submit a deposit request for administrator verification.</p>
 
