@@ -999,216 +999,216 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   </div>
 )}
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
-        {page==='admin' && <main className="simple-page">
-  <div className="eyebrow">ADMINISTRATION</div>
-  <h1>Admin Panel</h1>
-  <p>Manage and monitor registered client accounts.</p>
-
-  <div className="dash-card">
-    <h2>Registered Clients ({clients.length})</h2>
-
-    {clientsLoading && <p>Loading clients...</p>}
-
-    {clientsError && <p>Unable to load clients: {clientsError}</p>}
-
-    {!clientsLoading && !clientsError && clients.length === 0 && (
-      <p>No registered clients found.</p>
-    )}
-
-    {!clientsLoading && clients.map(client => (
-      <div key={client.id} className="client-row">
-        <h3>{client.full_name || 'Unnamed client'}</h3>
-        <p>{client.role}</p>
-        <small>
-          Registered: {new Date(client.created_at).toLocaleDateString()}
-        </small>
-        <button
-  className="outline-btn"
-  onClick={() => setSelectedClient(client)}
->
-  View Details
-</button>
-      </div>
-    ))}
-    {selectedClient && (
-  <div className="client-row">
-    <h2>Client Details</h2>
-    <p><strong>Name:</strong> {selectedClient.full_name || 'Unnamed client'}</p>
-    <p><strong>Role:</strong> {selectedClient.role}</p>
-    <p><strong>Client ID:</strong> {selectedClient.id}</p>
-    <p>
-      <strong>Registered:</strong>{' '}
-      {new Date(selectedClient.created_at).toLocaleDateString()}
-    </p>
-    <button
-      className="outline-btn"
-      onClick={() => setSelectedClient(null)}
-    >
-      Close Details
-    </button>
-  </div>
-)}
-  </div>
-
-  <div className="dash-card wide">
-    <h2>Credit Client Balance</h2>
-
-    {!selectedClient && (
-      <p>Select a client using View Details above before adding credit.</p>
-    )}
-
-    {selectedClient && (
-      <>
-        <p>
-          Selected Client: {selectedClient.full_name || 'Unnamed client'}
-        </p>
-        <h3>Client Account Balances</h3>
-
-{adminBalancesLoading && <p>Loading balances...</p>}
-
-{adminBalancesError && (
-  <p>Balance error: {adminBalancesError}</p>
-)}
-
-{!adminBalancesLoading &&
-  !adminBalancesError &&
-  adminClientBalances.length === 0 && (
-    <p>This client has no recorded balances.</p>
-  )}
-
-{adminClientBalances.map(balance => (
-  <div className="client-row" key={balance.currency}>
-    <h3>{balance.currency}</h3>
-    <p>
-      Available Balance: {Number(balance.available_balance).toFixed(2)}
-    </p>
-  </div>
-))}
-
-        <label>Credit Amount</label>
-        <input
-          type="number"
-          min="0.01"
-          step="0.01"
-          value={creditAmount}
-          onChange={e => setCreditAmount(e.target.value)}
-          placeholder="Enter amount"
-        />
-
-        <label>Currency</label>
-        <select
-          value={creditCurrency}
-          onChange={e => setCreditCurrency(e.target.value)}
-        >
-          <option value="USD">USD</option>
-          <option value="BRL">BRL</option>
-          <option value="TEST">TEST</option>
-        </select>
-
-        <label>Reason for Credit</label>
-        <input
-          value={creditReason}
-          onChange={e => setCreditReason(e.target.value)}
-          placeholder="Enter reason"
-        />
-
         
-<button className="gold-btn" onClick={creditClientBalance}>
-  Credit Client Account
-</button>
+{page==='admin' && (
+  <main className="admin-layout">
+    <aside className="admin-sidebar">
+      <div className="brand">
+        <span className="brand-mark">JM</span>
+        <span>JOHN MAXWELL<small>TRADING HUB</small></span>
+      </div>
 
-<button
-  className="gold-btn"
-  onClick={testEmailNotification}
->
-  Send Test Email
-</button>
-</>
-)}
+      <p className="sidebar-label">MAIN MENU</p>
+      <a href="#admin-overview">Overview</a>
+      <a href="#admin-clients">Clients</a>
+      <a href="#admin-deposits">Deposits</a>
+      <a href="#admin-withdrawals">Withdrawals</a>
+      <a href="#admin-balances">Account Balances</a>
 
-{creditNotice && <p>{creditNotice}</p>}
-</div>
-          
+      <p className="sidebar-label">ACCOUNT</p>
+      <button onClick={() => go('dashboard')}>Client Dashboard</button>
+      <button onClick={logout}>Logout</button>
+    </aside>
 
-  <button className="outline-btn" onClick={() => go('dashboard')}>
-    Back to dashboard
-  </button>
-          <div className="dash-card wide">
-  <h2>Deposit Requests</h2>
-  <p className="muted">Review client deposit requests.</p>
-
-  {depositsLoading && <p>Loading deposits...</p>}
-
-  {!depositsLoading && deposits.length === 0 && (
-    <p>No deposit requests yet.</p>
-  )}
-
-  {deposits.map(deposit => (
-    <div className="client-row" key={deposit.id}>
-      <h3>{deposit.amount} {deposit.currency}</h3>
-      <p>Payment Method: {deposit.payment_method}</p>
-      <p>Reference: {deposit.payment_reference || 'Not provided'}</p>
-      <p>Status: {deposit.status}</p>
-      {deposit.status === 'pending' && (
-  <div className="action-row">
-    <button
-      className="gold-btn"
-      onClick={() => updateDepositStatus(deposit.id, 'approved')}
-    >
-      Approve
-    </button>
-
-    <button
-      className="outline-btn"
-      onClick={() => updateDepositStatus(deposit.id, 'rejected')}
-    >
-      Reject
-    </button>
-  </div>
-)}
-    </div>
-  ))}
-</div>
-
-<div className="dash-card">
-  <h2>Withdrawal Requests</h2>
-  <p className="muted">Review and manage client withdrawal requests.</p>
-
-  {withdrawalsLoading && <p>Loading withdrawals...</p>}
-
-  {!withdrawalsLoading && withdrawals.length === 0 && (
-    <p>No withdrawal requests yet.</p>
-  )}
-
-  {withdrawals.map(withdrawal => (
-    <div className="client-row" key={withdrawal.id}>
-      <h3>{withdrawal.amount} {withdrawal.currency}</h3>
-      <p>Payment Method: {withdrawal.payment_method}</p>
-      <p>Payment Details: {withdrawal.payment_details}</p>
-      <p>Status: {withdrawal.status}</p>
-      <p>Submitted: {new Date(withdrawal.created_at).toLocaleDateString()}</p>
-
-      {withdrawal.status === 'pending' && (
-        <div className="action-row">
-          <button
-            className="gold-btn"
-            onClick={() => updateWithdrawalStatus(withdrawal.id, 'approved')}
-          >
-            Approve
-          </button>
-
-          <button
-            className="outline-btn"
-            onClick={() => updateWithdrawalStatus(withdrawal.id, 'rejected')}
-          >
-            Reject
-          </button>
+    <section className="admin-content">
+      <header className="admin-topbar">
+        <div>
+          <div className="eyebrow">ADMINISTRATION</div>
+          <h1>Dashboard Overview</h1>
+          <p className="muted">Welcome to your trading business control center.</p>
         </div>
-      )}
-    </div>
-    ))}
-</div>
-</main>}
+        <span className="status-pill">Administrator</span>
+      </header>
+
+      <div id="admin-overview" className="admin-stat-grid">
+        <div className="admin-stat-card">
+          <span>Total Clients</span>
+          <h2>{clients.length}</h2>
+        </div>
+        <div className="admin-stat-card">
+          <span>Pending Deposits</span>
+          <h2>{deposits.filter(x => x.status === 'pending').length}</h2>
+        </div>
+        <div className="admin-stat-card">
+          <span>Pending Withdrawals</span>
+          <h2>{withdrawals.filter(x => x.status === 'pending').length}</h2>
+        </div>
+        <div className="admin-stat-card">
+          <span>Client Accounts</span>
+          <h2>{clients.length}</h2>
+        </div>
+      </div>
+
+      <div className="admin-section-card">
+        <h2>Business Overview</h2>
+        <p className="muted">
+          Your client and transaction activity will appear here.
+          Trading performance figures will be added when verified
+          trading data is connected.
+        </p>
+      </div>
+
+      <div id="admin-clients" className="admin-section-card">
+        <h2>Registered Clients ({clients.length})</h2>
+
+        {clientsLoading && <p>Loading clients...</p>}
+        {clientsError && <p>Unable to load clients: {clientsError}</p>}
+
+        {!clientsLoading && !clientsError && clients.length === 0 && (
+          <p>No registered clients found.</p>
+        )}
+
+        {clients.map(client => (
+          <div className="admin-record" key={client.id}>
+            <div>
+              <h3>{client.full_name || 'Unnamed client'}</h3>
+              <p>{client.role}</p>
+              <small>
+                Registered: {new Date(client.created_at).toLocaleDateString()}
+              </small>
+            </div>
+            <button className="outline-btn" onClick={() => setSelectedClient(client)}>
+              View Details
+            </button>
+          </div>
+        ))}
+
+        {selectedClient && (
+          <div className="admin-record">
+            <div>
+              <h3>Client Details</h3>
+              <p>Name: {selectedClient.full_name || 'Unnamed client'}</p>
+              <p>Role: {selectedClient.role}</p>
+              <p>Client ID: {selectedClient.id}</p>
+              <p>Registered: {new Date(selectedClient.created_at).toLocaleDateString()}</p>
+            </div>
+            <button className="outline-btn" onClick={() => setSelectedClient(null)}>
+              Close Details
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div id="admin-balances" className="admin-section-card">
+        <h2>Credit Client Balance</h2>
+
+        {!selectedClient && (
+          <p className="muted">Select a client using View Details above.</p>
+        )}
+
+        {selectedClient && (
+          <>
+            <p>Selected Client: {selectedClient.full_name || 'Unnamed client'}</p>
+
+            {adminBalancesLoading && <p>Loading balances...</p>}
+            {adminBalancesError && <p>Balance error: {adminBalancesError}</p>}
+
+            {adminClientBalances.map(balance => (
+              <div className="admin-record" key={balance.currency}>
+                <strong>{balance.currency}</strong>
+                <span>
+                  {Number(balance.available_balance).toFixed(2)}
+                </span>
+              </div>
+            ))}
+
+            <label>Credit Amount</label>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={creditAmount}
+              onChange={e => setCreditAmount(e.target.value)}
+              placeholder="Enter amount"
+            />
+
+            <label>Currency</label>
+            <select value={creditCurrency} onChange={e => setCreditCurrency(e.target.value)}>
+              <option value="USD">USD</option>
+              <option value="BRL">BRL</option>
+              <option value="TEST">TEST</option>
+            </select>
+
+            <label>Reason for Credit</label>
+            <input
+              value={creditReason}
+              onChange={e => setCreditReason(e.target.value)}
+              placeholder="Enter reason"
+            />
+
+            <button className="gold-btn" onClick={creditClientBalance}>
+              Credit Client Account
+            </button>
+
+            <button className="outline-btn" onClick={testEmailNotification}>
+              Send Test Email
+            </button>
+          </>
+        )}
+
+        {creditNotice && <p className="notice">{creditNotice}</p>}
+      </div>
+
+      <div id="admin-deposits" className="admin-section-card">
+        <h2>Deposit Requests</h2>
+        {depositsLoading && <p>Loading deposits...</p>}
+        {!depositsLoading && deposits.length === 0 && <p>No deposit requests yet.</p>}
+
+        {deposits.map(deposit => (
+          <div className="admin-record" key={deposit.id}>
+            <div>
+              <h3>{deposit.amount} {deposit.currency}</h3>
+              <p>Payment: {deposit.payment_method}</p>
+              <p>Reference: {deposit.payment_reference || 'Not provided'}</p>
+              <p>Status: {deposit.status}</p>
+            </div>
+            {deposit.status === 'pending' && (
+              <div className="action-row">
+                <button className="gold-btn" onClick={() => updateDepositStatus(deposit.id, 'approved')}>Approve</button>
+                <button className="outline-btn" onClick={() => updateDepositStatus(deposit.id, 'rejected')}>Reject</button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div id="admin-withdrawals" className="admin-section-card">
+        <h2>Withdrawal Requests</h2>
+        {withdrawalsLoading && <p>Loading withdrawals...</p>}
+        {!withdrawalsLoading && withdrawals.length === 0 && <p>No withdrawal requests yet.</p>}
+
+        {withdrawals.map(withdrawal => (
+          <div className="admin-record" key={withdrawal.id}>
+            <div>
+              <h3>{withdrawal.amount} {withdrawal.currency}</h3>
+              <p>Payment: {withdrawal.payment_method}</p>
+              <p>Payment details: {withdrawal.payment_details}</p>
+              <p>Status: {withdrawal.status}</p>
+              <p>Submitted: {new Date(withdrawal.created_at).toLocaleDateString()}</p>
+            </div>
+            {withdrawal.status === 'pending' && (
+              <div className="action-row">
+                <button className="gold-btn" onClick={() => updateWithdrawalStatus(withdrawal.id, 'approved')}>Approve</button>
+                <button className="outline-btn" onClick={() => updateWithdrawalStatus(withdrawal.id, 'rejected')}>Reject</button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+)}
+    
   
     <footer><div className="brand footer-brand"><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></div><span>© {new Date().getFullYear()} John Maxwell Trading Hub. All rights reserved.</span><span className="footer-secure"><ShieldCheck size={15}/> Secure client portal</span></footer>
   </div>;
