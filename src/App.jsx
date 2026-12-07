@@ -1167,7 +1167,40 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     </div>
   </div>
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
-        
+ 
+{page === 'dashboard' && (
+  <section id="client-support" className="dash-card wide">
+    <div className="eyebrow">CUSTOMER CARE</div>
+    <h2>Support Centre</h2>
+    <p className="muted">
+      Need assistance? Contact Maxwell Trade Hub support.
+    </p>
+
+    <div className="form-group">
+      <label>Subject</label>
+      <input
+        type="text"
+        id="support-subject"
+        placeholder="What do you need help with?"
+      />
+    </div>
+
+    <div className="form-group">
+      <label>Your Message</label>
+      <textarea
+        id="support-message"
+        placeholder="Describe your issue..."
+        rows="5"
+      />
+    </div>
+
+    <p className="muted">
+      Please contact our support team for assistance
+      with deposits, withdrawals and your account.
+    </p>
+  </section>
+)}
+    
 {page==='admin' && (
   <main className="admin-layout">
     <aside className="admin-sidebar">
