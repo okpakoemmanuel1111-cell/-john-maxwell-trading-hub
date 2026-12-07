@@ -636,3 +636,140 @@
   color: #aab4c5;
   font-size: 13px;
 }
+
+.client-overview {
+  display: grid;
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.overview-heading,
+.trading-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.overview-heading h2 {
+  color: #fff;
+  margin: 8px 0;
+}
+
+.market-status {
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,.4);
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-stat,
+.trading-preview {
+  background: #101b32;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.overview-stat span,
+.overview-stat small {
+  color: #aab4c5;
+}
+
+.overview-stat h2 {
+  color: #d4af37;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.overview-stat small {
+  font-size: 11px;
+}
+
+.trading-preview-heading h3 {
+  color: #fff;
+  margin: 0;
+}
+
+.trading-preview-heading span {
+  color: #aab4c5;
+  font-size: 12px;
+}
+
+.performance-chart {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.performance-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sample-trade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.sample-trade:last-child {
+  border-bottom: none;
+}
+
+.sample-trade div {
+  display: grid;
+  gap: 7px;
+}
+
+.sample-trade strong {
+  color: #fff;
+}
+
+.sample-trade small {
+  color: #aab4c5;
+  font-size: 12px;
+}
+
+.sample-trade div:last-child {
+  text-align: right;
+}
+
+.sample-trade .trade-positive {
+  color: #38c98a;
+}
+
+.sample-trade .trade-negative {
+  color: #ff7777;
+}
+
+@media (max-width: 800px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .overview-stat {
+    padding: 15px;
+  }
+
+  .overview-stat h2 {
+    font-size: 20px;
+  }
+}
