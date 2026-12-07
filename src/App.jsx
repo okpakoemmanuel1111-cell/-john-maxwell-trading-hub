@@ -1165,6 +1165,8 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     ))}
   </div>
 )}
+    </div>
+</div>
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
         
 {page==='admin' && (
