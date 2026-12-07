@@ -845,7 +845,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     <p className="muted">Your balances will appear here after a deposit is approved.</p>
   )}
 
-  <div className="balance-grid">
+  <div className="balance-grid professional-balances">
     {balances.map(balance => (
       <div className="client-row" key={balance.currency}>
         <h3>{balance.currency}</h3>
