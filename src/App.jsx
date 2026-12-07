@@ -73,6 +73,13 @@ const [withdrawals, setWithdrawals] = useState([]);
 const [withdrawalsLoading, setWithdrawalsLoading] = useState(false);
   const [transactions, setTransactions] = useState([]);
 const [transactionsLoading, setTransactionsLoading] = useState(false);
+  
+const [supportSubject, setSupportSubject] = useState('');
+const [supportMessage, setSupportMessage] = useState('');
+const [supportNotice, setSupportNotice] = useState('');
+const [supportLoading, setSupportLoading] = useState(false);
+const [supportMessages, setSupportMessages] = useState([]);
+  
 const [clientsLoading, setClientsLoading] = useState(false);
 const [clientsError, setClientsError] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
