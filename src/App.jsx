@@ -815,7 +815,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   <button onClick={logout}>Logout</button>
 </aside>
       
-<div className="client-overview">
+<div className="client-overview" id="client-overview">
   <div className="overview-heading">
     <div>
       <span className="section-label">TRADING OVERVIEW</span>
