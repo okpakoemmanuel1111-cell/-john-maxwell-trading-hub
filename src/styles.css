@@ -599,3 +599,40 @@
     align-items: flex-start;
   }
 }
+.professional-balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.professional-balances .client-row {
+  background: linear-gradient(145deg, #172642, #0d172b);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.professional-balances .client-row:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+}
+
+.professional-balances .client-row h3 {
+  color: #d4af37;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.professional-balances .client-row h2 {
+  color: #ffffff;
+  font-size: 27px;
+  margin: 14px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.professional-balances .client-row .muted {
+  color: #aab4c5;
+  font-size: 13px;
+}
