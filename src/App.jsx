@@ -733,6 +733,61 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       </section>
       <section className="features"><div className="section-label">BUILT AROUND YOUR EXPERIENCE</div><h2>A smarter way to manage your access.</h2><div className="feature-grid"><Feature icon={<ShieldCheck/>} title="Secure account access" text="Register and sign in using Supabase email authentication."/><Feature icon={<LayoutDashboard/>} title="Personal dashboard" text="A dedicated space for your account and important updates."/><Feature icon={<Globe2/>} title="Five languages" text="Switch between English, Portuguese, French, Spanish and Italian."/></div></section>
     </main>}
+    
+<section className="public-activity">
+  <div className="section-label">TRANSACTION UPDATES</div>
+  <h2>Recent Client Withdrawals</h2>
+  <p className="muted">
+    Recent administrator-approved client withdrawals.
+  </p>
+
+  {publicWithdrawals.length === 0 && (
+    <p className="muted">No approved withdrawals to display yet.</p>
+  )}
+
+  {publicWithdrawals.map((item, index) => (
+    <div className="public-transaction" key={index}>
+      <div>
+        <h3>{item.client_name}</h3>
+        <p>{new Date(item.reviewed_at).toLocaleDateString()}</p>
+      </div>
+      <strong>
+        {Number(item.amount).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })} {item.currency}
+      </strong>
+    </div>
+  ))}
+</section>
+
+<section className="public-activity">
+  <div className="section-label">DEPOSIT UPDATES</div>
+  <h2>Recent Client Deposits</h2>
+  <p className="muted">
+    Recent administrator-approved client deposits.
+  </p>
+
+  {publicDeposits.length === 0 && (
+    <p className="muted">No approved deposits to display yet.</p>
+  )}
+
+  {publicDeposits.map((item, index) => (
+    <div className="public-transaction" key={index}>
+      <div>
+        <h3>{item.client_name}</h3>
+        <p>{new Date(item.created_at).toLocaleDateString()}</p>
+      </div>
+      <strong>
+        {Number(item.amount).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })} {item.currency}
+      </strong>
+    </div>
+  ))}
+</section>
+    
 
     {page==='about' && <main className="simple-page"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>Designed for a more organised trading experience.</h1><p>John Maxwell Trading Hub provides a central online portal for client access, account information and support. The portal interface does not promise investment returns or execute trades.</p><button className="gold-btn" onClick={()=>go('signup')}>{t.getStarted}<ArrowUpRight size={18}/></button></main>}
     {page==='support' && <main className="simple-page"><div className="eyebrow">{profile?.role === 'admin' ? 'ADMIN PORTAL' : 'CLIENT PORTAL'}</div><h1>We're here to help.</h1><p>{t.supportText}</p><div className="notice">Support contact details can be added here when you provide the official business email address.</div></main>}
