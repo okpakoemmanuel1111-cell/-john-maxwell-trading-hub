@@ -36,3 +36,49 @@
   margin-right: 10px;
   margin-bottom: 10px;
 }
+/* Forex Trading Dashboard */
+.forex-panel {
+  background: linear-gradient(135deg, #101d35, #172943);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.forex-panel h2,
+.forex-panel h3 {
+  color: #ffffff;
+}
+
+.forex-panel .client-row {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.forex-panel .status-pill {
+  color: #e7c66b;
+}
+
+.forex-panel .eyebrow {
+  color: #d4af37;
+}
+
+.forex-panel .balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .forex-panel {
+    padding: 16px;
+  }
+
+  .forex-panel .dash-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
