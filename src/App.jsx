@@ -1209,6 +1209,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   </div>
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
  
+
 {page === 'dashboard' && (
   <section id="client-support" className="dash-card wide">
     <div className="eyebrow">CUSTOMER CARE</div>
@@ -1221,7 +1222,8 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       <label>Subject</label>
       <input
         type="text"
-        id="support-subject"
+        value={supportSubject}
+        onChange={e => setSupportSubject(e.target.value)}
         placeholder="What do you need help with?"
       />
     </div>
@@ -1229,18 +1231,27 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     <div className="form-group">
       <label>Your Message</label>
       <textarea
-        id="support-message"
+        value={supportMessage}
+        onChange={e => setSupportMessage(e.target.value)}
         placeholder="Describe your issue..."
         rows="5"
       />
     </div>
 
-    <p className="muted">
-      Please contact our support team for assistance
-      with deposits, withdrawals and your account.
-    </p>
+    <button
+      className="gold-btn"
+      onClick={submitSupportMessage}
+      disabled={supportLoading}
+    >
+      {supportLoading ? 'Sending...' : 'Send Message'}
+    </button>
+
+    {supportNotice && (
+      <p className="muted">{supportNotice}</p>
+    )}
   </section>
 )}
+    
     
 {page==='admin' && (
   <main className="admin-layout">
