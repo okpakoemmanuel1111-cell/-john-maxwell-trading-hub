@@ -10,6 +10,8 @@ export default function App() {
   const [page,setPage] = useState('home');
   const [session,setSession] = useState(null);
   const [profile,setProfile] = useState(null);
+  const [publicWithdrawals, setPublicWithdrawals] = useState([]);
+const [publicDeposits, setPublicDeposits] = useState([]);
   const [clients, setClients] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
   const [adminClientBalances, setAdminClientBalances] = useState([]);
