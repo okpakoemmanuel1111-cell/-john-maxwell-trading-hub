@@ -796,24 +796,27 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 
     {page==='dashboard' && profileLoading ? <main className="dashboard"><p>Loading your account...</p></main> : page==='dashboard' && <main className="dashboard"><div className="dash-head"><div><div className="eyebrow">CLIENT PORTAL</div><h1>{t.welcome}{profile?.full_name?`, ${profile.full_name.split(' ')[0]}`:''}</h1><p className="muted">Your secure account space.</p></div><button className="outline-btn" onClick={logout}><LogOut size={16}/>{t.logout}</button></div>{notice && <div className="notice">{notice}</div>}
 
-<aside className="client-sidebar">
-  <div className="client-sidebar-brand">
-    <span className="brand-mark">JM</span>
-    <div>JOHN MAXWELL<small>TRADING HUB</small></div>
-  </div>
 
-  <p className="sidebar-label">MAIN MENU</p>
+<div className="client-dashboard-layout">
+  <aside className="client-sidebar">
+    <div className="client-sidebar-brand">
+      <span className="brand-mark">JM</span>
+      <div>JOHN MAXWELL<small>TRADING HUB</small></div>
+    </div>
 
-  <a href="#client-overview">Overview</a>
-  <a href="#client-accounts">My Accounts</a>
-  <a href="#client-trading">Trading Activity</a>
-  <a href="#client-deposits">Deposits</a>
-  <a href="#client-withdrawals">Withdrawals</a>
-  <a href="#client-transactions">Transaction History</a>
-  <a href="#client-support">Support</a>
+    <p className="sidebar-label">MAIN MENU</p>
+    <a href="#client-overview">Overview</a>
+    <a href="#client-accounts">My Accounts</a>
+    <a href="#client-trading">Trading Activity</a>
+    <a href="#client-deposits">Deposits</a>
+    <a href="#client-withdrawals">Withdrawals</a>
+    <a href="#client-transactions">Transaction History</a>
+    <a href="#client-support">Support</a>
+    <button onClick={logout}>Logout</button>
+  </aside>
 
-  <button onClick={logout}>Logout</button>
-</aside>
+  <div className="client-dashboard-content">
+    
       
 <div className="client-overview" id="client-overview">
   <div className="overview-heading">
