@@ -830,8 +830,6 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 </div>
 
 <div className="dash-card wide">
-  <span className="section-label">{t.balance}</span><h2>{t.overview}</h2><p className="muted">Your account information and updates will appear here when connected to your verified account services.</p><span className="status-pill"><span/> {t.status}: Active login</span></div><div className="dash-card"><Activity/><h3>{t.activity}</h3><p className="muted">No account activity to display yet.</p></div><div className="dash-card"><CircleHelp/><h3>{t.support}</h3><p className="muted">{t.supportText}</p><button className="inline-link" onClick={()=>go('support')}>Get support <ArrowUpRight size={15}/></button></div></div>
-<div className="dash-card wide">
   <h2>My Account Balances</h2>
   {balanceError && (
   <p style={{color: 'red'}}>
