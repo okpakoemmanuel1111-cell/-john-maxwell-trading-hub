@@ -184,7 +184,38 @@ async function loadAdminSupportMessages() {
 
   setAdminSupportLoading(false);
 }
-    
+  async function sendAdminSupportReply(messageId) {
+  if (profile?.role !== 'admin') return;
+
+  const reply = (adminReply[messageId] || '').trim();
+
+  if (!reply) {
+    setAdminSupportNotice('Please enter a reply first.');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('support_messages')
+    .update({
+      reply: reply,
+      status: 'answered',
+      replied_at: new Date().toISOString()
+    })
+    .eq('id', messageId);
+
+  if (error) {
+    setAdminSupportNotice('Reply failed: ' + error.message);
+    return;
+  }
+
+  setAdminReply(prev => ({
+    ...prev,
+    [messageId]: ''
+  }));
+
+  setAdminSupportNotice('Your reply has been sent successfully.');
+  await loadAdminSupportMessages();
+  }
   async function loadProfile() {
     if (!session?.user || !supabase) {
       setProfile(null);
