@@ -130,8 +130,10 @@ async function submitSupportMessage() {
   setSupportLoading(false);
 }
   useEffect(() => {
-  // Automatic support inbox loading temporarily disabled.
-}, [profile]);
+  if (profile?.role === 'admin') {
+    loadAdminSupportMessages();
+  }
+}, [profile, page]);
   const t = translations[lang];
 
   useEffect(() => {
