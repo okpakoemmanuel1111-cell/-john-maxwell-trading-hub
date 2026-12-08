@@ -918,7 +918,74 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     
 
     {page==='about' && <main className="simple-page"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>Designed for a more organised trading experience.</h1><p>John Maxwell Trading Hub provides a central online portal for client access, account information and support. The portal interface does not promise investment returns or execute trades.</p><button className="gold-btn" onClick={()=>go('signup')}>{t.getStarted}<ArrowUpRight size={18}/></button></main>}
-    {page==='support' && <main className="simple-page"><div className="eyebrow">{profile?.role === 'admin' ? 'ADMIN PORTAL' : 'CLIENT PORTAL'}</div><h1>We're here to help.</h1><p>{t.supportText}</p><div className="notice">Support contact details can be added here when you provide the official business email address.</div></main>}
+    
+{page === 'support' && (
+  <main className="simple-page">
+    <div className="eyebrow">
+      {profile?.role === 'admin' ? 'ADMIN PORTAL' : 'CLIENT PORTAL'}
+    </div>
+
+    <h1>{profile?.role === 'admin' ? 'Support Inbox' : "We're here to help."}</h1>
+
+    {profile?.role === 'admin' ? (
+      <>
+        <p className="muted">Read and respond to messages sent by your clients.</p>
+
+        {adminSupportNotice && (
+          <div className="notice">{adminSupportNotice}</div>
+        )}
+
+        {adminSupportLoading && <p>Loading support messages...</p>}
+
+        {!adminSupportLoading && adminSupportMessages.length === 0 && (
+          <p>No support messages found.</p>
+        )}
+
+        {adminSupportMessages.map(item => (
+          <div className="admin-section-card" key={item.id}>
+            <h3>{item.subject || 'Support request'}</h3>
+            <p><strong>Client:</strong> {item.client_name}</p>
+            <p>{item.message}</p>
+            <small>
+              {new Date(item.created_at).toLocaleString()}
+            </small>
+
+            {item.reply && (
+              <div className="notice">
+                <strong>Previous reply:</strong>
+                <p>{item.reply}</p>
+              </div>
+            )}
+
+            <textarea
+              value={adminReply[item.id] || ''}
+              onChange={e =>
+                setAdminReply(prev => ({
+                  ...prev,
+                  [item.id]: e.target.value
+                }))
+              }
+              placeholder="Write your reply to this client..."
+            />
+
+            <button
+              className="gold-btn"
+              onClick={() => sendAdminSupportReply(item.id)}
+            >
+              Send Reply
+            </button>
+          </div>
+        ))}
+      </>
+    ) : (
+      <>
+        <p>{t.supportText}</p>
+        <p>Send us a message through the Support Centre in your dashboard.</p>
+      </>
+    )}
+  </main>
+)}
+    
 
     {(page==='login'||page==='signup') && <main className="auth-wrap"><div className="auth-aside"><div className="eyebrow"><ShieldCheck size={16}/> {t.secure}</div><h2>{page==='signup'?'Start with a secure account.':'Your trading space, ready when you are.'}</h2><p>Access your personal portal from your phone, tablet or computer.</p><div className="aside-stats"><span><LockKeyhole/> Protected sign-in</span><span><Globe2/> Multi-language portal</span></div></div><form className="auth-card" onSubmit={submit}><div className="section-label">{page==='signup'?'NEW CLIENT':'CLIENT ACCESS'}</div><h2>{page==='signup'?t.signup:t.login}</h2><p className="muted">{page==='signup'?'Create your secure client account.':'Sign in to continue to your dashboard.'}</p>{page==='signup'&&<Field label={t.fullName} name="fullName" value={form.fullName} onChange={update} placeholder="Your full name"/>}<Field label={t.email} name="email" type="email" value={form.email} onChange={update} placeholder="name@example.com"/><Field label={t.password} name="password" type="password" value={form.password} onChange={update} placeholder="At least 8 characters"/>{page==='signup'&&<Field label={t.confirm} name="confirm" type="password" value={form.confirm} onChange={update} placeholder="Repeat password"/>}<button className="gold-btn full" disabled={busy}>{busy?'Please wait…':page==='signup'?t.create:t.signIn}<ArrowUpRight size={18}/></button>{notice&&<div className="notice" role="status">{notice}</div>}<p className="switch-auth">{page==='signup'?'Already registered?':'New to the hub?'} <button type="button" onClick={()=>go(page==='signup'?'login':'signup')}>{page==='signup'?t.login:t.signup}</button></p>{!isSupabaseConfigured&&<p className="config-hint">{t.noConfig}</p>}</form></main>}
 
