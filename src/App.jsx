@@ -125,7 +125,11 @@ async function submitSupportMessage() {
 
   setSupportLoading(false);
 }
-  
+  useEffect(() => {
+  if (profile?.role === 'admin') {
+    loadAdminSupportMessages();
+  }
+}, [profile]);
   const t = translations[lang];
 
   useEffect(() => {
