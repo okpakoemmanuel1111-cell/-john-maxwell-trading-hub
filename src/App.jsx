@@ -1337,6 +1337,59 @@ async function updateWithdrawalStatus(withdrawalId, status) {
         </div>
         <span className="status-pill">Administrator</span>
       </header>
+      <div className="admin-section-card">
+  <div className="eyebrow">CUSTOMER CARE</div>
+  <h2>Support Inbox</h2>
+  <p className="muted">
+    Read and respond to messages sent by your clients.
+  </p>
+
+  <button
+    className="gold-btn"
+    onClick={loadAdminSupportMessages}
+    disabled={adminSupportLoading}
+  >
+    {adminSupportLoading ? 'Loading...' : 'Refresh Messages'}
+  </button>
+
+  {adminSupportNotice && (
+    <p className="muted">{adminSupportNotice}</p>
+  )}
+
+  {!adminSupportLoading && adminSupportMessages.length === 0 && (
+    <p className="muted">No support messages yet.</p>
+  )}
+
+  {adminSupportMessages.map(item => (
+    <div className="admin-record" key={item.id}>
+      <div>
+        <h3>{item.subject}</h3>
+        <p><strong>Client:</strong> {item.client_name}</p>
+        <p>{item.message}</p>
+        <p><strong>Status:</strong> {item.status}</p>
+        <small>
+          {new Date(item.created_at).toLocaleString()}
+        </small>
+
+        {item.reply && (
+          <p><strong>Previous reply:</strong> {item.reply}</p>
+        )}
+      </div>
+
+      <textarea
+        value={adminReply[item.id] || ''}
+        onChange={e =>
+          setAdminReply(prev => ({
+            ...prev,
+            [item.id]: e.target.value
+          }))
+        }
+        placeholder="Write your reply..."
+        rows="3"
+      />
+    </div>
+  ))}
+</div>
 
       <div id="admin-overview" className="admin-stat-grid">
         <div className="admin-stat-card">
