@@ -218,6 +218,7 @@ async function loadAdminSupportMessages() {
   setAdminSupportNotice('Your reply has been sent successfully.');
   await loadAdminSupportMessages();
   }
+  useEffect(() => {
   async function loadProfile() {
     if (!session?.user || !supabase) {
       setProfile(null);
