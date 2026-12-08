@@ -148,23 +148,38 @@ async function loadAdminSupportMessages() {
 
   const { data, error } = await supabase
     .from('support_messages')
-    .select(`
-      id,
-      user_id,
-      subject,
-      message,
-      reply,
-      status,
-      created_at,
-      replied_at,
-      profiles(full_name)
-    `)
+    .select('id, user_id, subject, message, reply, status, created_at, replied_at')
     .order('created_at', { ascending: false });
 
   if (error) {
     setAdminSupportNotice('Could not load messages: ' + error.message);
   } else {
-    setAdminSupportMessages(data || []);
+    const userIds = [...new Set((data || []).map(item => item.user_id))];
+
+    let profileRows = [];
+
+    if (userIds.length) {
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('id, full_name')
+        .in('id', userIds);
+
+      if (!profilesError) {
+        profileRows = profilesData || [];
+      }
+    }
+
+    const names = {};
+    profileRows.forEach(item => {
+      names[item.id] = item.full_name;
+    });
+
+    setAdminSupportMessages(
+      (data || []).map(item => ({
+        ...item,
+        client_name: names[item.user_id] || 'Client'
+      }))
+    );
   }
 
   setAdminSupportLoading(false);
