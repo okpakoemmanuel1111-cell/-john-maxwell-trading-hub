@@ -135,6 +135,37 @@ async function submitSupportMessage() {
     return () => subscription.unsubscribe();
   },[]);
   useEffect(() => {
+    
+async function loadAdminSupportMessages() {
+  if (profile?.role !== 'admin' || !supabase) return;
+
+  setAdminSupportLoading(true);
+  setAdminSupportNotice('');
+
+  const { data, error } = await supabase
+    .from('support_messages')
+    .select(`
+      id,
+      user_id,
+      subject,
+      message,
+      reply,
+      status,
+      created_at,
+      replied_at,
+      profiles(full_name)
+    `)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    setAdminSupportNotice('Could not load messages: ' + error.message);
+  } else {
+    setAdminSupportMessages(data || []);
+  }
+
+  setAdminSupportLoading(false);
+}
+    
   async function loadProfile() {
     if (!session?.user || !supabase) {
       setProfile(null);
