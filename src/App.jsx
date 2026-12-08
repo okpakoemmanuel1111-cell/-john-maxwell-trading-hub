@@ -84,10 +84,6 @@ const [supportNotice, setSupportNotice] = useState('');
 const [supportLoading, setSupportLoading] = useState(false);
 const [supportMessages, setSupportMessages] = useState([]);
 
-const [adminSupportMessages, setAdminSupportMessages] = useState([]);
-const [adminSupportLoading, setAdminSupportLoading] = useState(false);
-const [adminReply, setAdminReply] = useState({});
-const [adminSupportNotice, setAdminSupportNotice] = useState('');
   
 const [clientsLoading, setClientsLoading] = useState(false);
 const [clientsError, setClientsError] = useState('');
