@@ -1418,6 +1418,12 @@ async function updateWithdrawalStatus(withdrawalId, status) {
         placeholder="Write your reply..."
         rows="3"
       />
+      <button
+  className="gold-btn"
+  onClick={() => sendAdminSupportReply(item.id)}
+>
+  Send Reply
+</button>
     </div>
   ))}
 </div>
