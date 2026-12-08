@@ -12,6 +12,10 @@ export default function App() {
   const [profile,setProfile] = useState(null);
   const [publicWithdrawals, setPublicWithdrawals] = useState([]);
 const [publicDeposits, setPublicDeposits] = useState([]);
+  const [adminSupportMessages, setAdminSupportMessages] = useState([]);
+const [adminSupportLoading, setAdminSupportLoading] = useState(false);
+const [adminReply, setAdminReply] = useState({});
+const [adminSupportNotice, setAdminSupportNotice] = useState('');
   useEffect(() => {
   if (!isSupabaseConfigured) return;
 
