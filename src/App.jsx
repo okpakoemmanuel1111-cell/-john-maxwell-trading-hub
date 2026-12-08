@@ -1366,7 +1366,29 @@ async function updateWithdrawalStatus(withdrawalId, status) {
         </div>
         <span className="status-pill">Administrator</span>
       </header>
-      
+      <div className="admin-section-card">
+  <h2>Support Inbox</h2>
+
+  <button
+    className="gold-btn"
+    onClick={loadAdminSupportMessages}
+  >
+    Refresh Messages
+  </button>
+
+  {adminSupportNotice && (
+    <p>{adminSupportNotice}</p>
+  )}
+
+  {adminSupportMessages.map(item => (
+    <div className="admin-record" key={item.id}>
+      <h3>{item.subject}</h3>
+      <p>Client: {item.client_name}</p>
+      <p>{item.message}</p>
+      <p>Status: {item.status}</p>
+    </div>
+  ))}
+</div>
       <div id="admin-overview" className="admin-stat-grid">
         <div className="admin-stat-card">
           <span>Total Clients</span>
