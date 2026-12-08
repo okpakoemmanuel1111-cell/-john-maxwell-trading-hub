@@ -141,7 +141,7 @@ async function submitSupportMessage() {
     return () => subscription.unsubscribe();
   },[]);
   useEffect(() => {
-    
+ }, []); 
 async function loadAdminSupportMessages() {
   if (profile?.role !== 'admin' || !supabase) return;
 
