@@ -58,5 +58,5 @@ tradingPerformance:'Performance de trading',
 openPositions:'Positions Forex ouvertes',
 supportCentre:'Centre d’assistance',
 sendMessage:'Envoyer le message',
-availableBalance:'Solde disponible', }
+availableBalance:'Solde disponible',noWithdrawalRequests:'Non ci sono ancora richieste di prelievo.', }
 };
