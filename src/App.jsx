@@ -1084,7 +1084,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 
   <div className="trading-preview">
     <div className="trading-preview-heading">
-      <h3>Open Forex Positions</h3>
+      <h3>{t.openPositions}</h3>
       <span>Sample positions</span>
     </div>
     <div className="sample-trade">
