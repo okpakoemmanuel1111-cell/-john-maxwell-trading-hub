@@ -1136,7 +1136,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 </div>
 
 <div className="dash-card wide" id="client-accounts">
-  <h2>My Account Balances</h2>
+  <h2>{t.myBalances}</h2>
   {balanceError && (
   <p style={{color: 'red'}}>
     Balance error: {balanceError}
