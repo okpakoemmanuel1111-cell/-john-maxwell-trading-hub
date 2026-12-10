@@ -125,6 +125,24 @@ async function submitSupportMessage() {
 
   setSupportLoading(false);
 }
+  
+async function loadClientSupportMessages() {
+  if (!session?.user || !supabase) return;
+
+  const { data, error } = await supabase
+    .from('support_messages')
+    .select('id, subject, message, reply, status, created_at, replied_at')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    setSupportNotice('Could not load your messages: ' + error.message);
+    return;
+  }
+
+  setSupportMessages(data || []);
+}
+  
   useEffect(() => {
   if (profile?.role === 'admin') {
     loadAdminSupportMessages();
