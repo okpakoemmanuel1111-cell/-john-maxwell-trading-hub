@@ -1070,7 +1070,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 
   <div className="trading-preview" id="client-trading">
     <div className="trading-preview-heading">
-      <h3>Trading Performance</h3>
+      <h3>{t.tradingPerformance}</h3>
       <span>Illustrative chart</span>
     </div>
     <div className="performance-chart">
