@@ -1451,7 +1451,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       onClick={submitSupportMessage}
       disabled={supportLoading}
     >
-      {supportLoading ? 'Sending...' : 'Send Message'}
+      {supportLoading ? 'Sending...' : t.sendMessage}
     </button>
 
     {supportNotice && (
