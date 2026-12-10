@@ -1646,7 +1646,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       <div id="admin-withdrawals" className="admin-section-card">
         <h2>Withdrawal Requests</h2>
         {withdrawalsLoading && <p>Loading withdrawals...</p>}
-        {!withdrawalsLoading && withdrawals.length === 0 && <p>No withdrawal requests yet.</p>}
+        {!withdrawalsLoading && withdrawals.length === 0 && <p>{t.noWithdrawalRequests}</p>}
 
         {withdrawals.map(withdrawal => (
           <div className="admin-record" key={withdrawal.id}>
