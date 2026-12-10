@@ -1316,7 +1316,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       {profile?.role !== 'admin' && (
   <div className="dash-card wide">
     <div>
-  <h3>Transaction Summary</h3>
+  <h3>{t.transactionSummary}</h3>
 
   <div className="transaction-summary">
     {['USD', 'BRL'].map(currency => {
