@@ -1105,7 +1105,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 <div className="dash-grid">
 
   <div className="dash-card">
-    <span className="section-label">MY ACCOUNTS</span>
+    <span className="section-label">{t.myAccounts}</span>
     <h2>{balances.length}</h2>
     <p className="muted">Active currency balances</p>
   </div>
