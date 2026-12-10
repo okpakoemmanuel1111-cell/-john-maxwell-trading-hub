@@ -1393,6 +1393,38 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     <p className="muted">
       Need assistance? Contact Maxwell Trade Hub support.
     </p>
+    
+<h3>My Support Messages</h3>
+
+{supportMessages.length === 0 && (
+  <p className="muted">You have no support messages yet.</p>
+)}
+
+{supportMessages.map(item => (
+  <div className="admin-section-card" key={item.id}>
+    <h3>{item.subject}</h3>
+    <p>{item.message}</p>
+
+    <small>
+      Sent: {new Date(item.created_at).toLocaleString()}
+    </small>
+
+    {item.reply ? (
+      <div className="notice">
+        <strong>Reply from Support Team</strong>
+        <p>{item.reply}</p>
+        {item.replied_at && (
+          <small>
+            Replied: {new Date(item.replied_at).toLocaleString()}
+          </small>
+        )}
+      </div>
+    ) : (
+      <p className="muted">Awaiting a reply from our support team.</p>
+    )}
+  </div>
+))}
+    
 
     <div className="form-group">
       <label>Subject</label>
