@@ -1389,7 +1389,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 {page === 'dashboard' && (
   <section id="client-support" className="dash-card wide">
     <div className="eyebrow">CUSTOMER CARE</div>
-    <h2>Support Centre</h2>
+    <h2>{t.supportCentre}</h2>
     <p className="muted">
       Need assistance? Contact Maxwell Trade Hub support.
     </p>
