@@ -1293,7 +1293,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
 )}
       {profile?.role !== 'admin' && (
   <div className="dash-card wide">
-    <h2>Withdrawal History</h2>
+    <h2>{t.withdrawalHistory}</h2>
     <p className="muted">Track the status of your withdrawal requests.</p>
 
     {withdrawalsLoading && <p>Loading withdrawal history...</p>}
