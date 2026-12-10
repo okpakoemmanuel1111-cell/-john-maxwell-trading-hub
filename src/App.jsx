@@ -1217,7 +1217,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   {depositNotice && <p className="notice">{depositNotice}</p>}
 </div>
       <div className="dash-card wide">
-  <h2>Deposit History</h2>
+  <h2>{t.depositHistory}</h2>
   <p className="muted">Track the status of your deposit requests.</p>
 
   {depositsLoading && <p>Loading deposit history...</p>}
