@@ -1299,7 +1299,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     {withdrawalsLoading && <p>Loading withdrawal history...</p>}
 
     {!withdrawalsLoading && withdrawals.length === 0 && (
-      <p>No withdrawal requests yet.</p>
+      <p>{t.noWithdrawalRequests}</p>
     )}
 
     {withdrawals.map(withdrawal => (
