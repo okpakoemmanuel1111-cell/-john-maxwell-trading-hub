@@ -1159,7 +1159,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
             { minimumFractionDigits: 2, maximumFractionDigits: 2 }
           )}
         </h2>
-        <span className="muted">Available Balance</span>
+        <span className="muted">{t.availableBalance}</span>
       </div>
     ))}
   </div>
