@@ -147,7 +147,11 @@ async function loadClientSupportMessages() {
   if (profile?.role === 'admin') {
     loadAdminSupportMessages();
   }
-}, [profile, page]);
+
+  if (profile?.role === 'client' && page === 'dashboard') {
+    loadClientSupportMessages();
+  }
+}, [profile, page, session]);
   const t = translations[lang];
 
   useEffect(() => {
