@@ -1623,7 +1623,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       <div id="admin-deposits" className="admin-section-card">
         <h2>Deposit Requests</h2>
         {depositsLoading && <p>Loading deposits...</p>}
-        {!depositsLoading && deposits.length === 0 && <p>No deposit requests yet.</p>}
+        {!depositsLoading && deposits.length === 0 && <p>{t.noDepositRequests}</p>}
 
         {deposits.map(deposit => (
           <div className="admin-record" key={deposit.id}>
