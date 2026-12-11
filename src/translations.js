@@ -1,5 +1,6 @@
 export const translations = {
   en: { home:'Home', about:'About', support:'Support', login:'Log in', signup:'Create account', hero:'Trade with clarity. Build with confidence.', sub:'A secure, professional space to access your trading account and stay informed.', getStarted:'Get started', learnMore:'Explore the platform', secure:'Secure client access', dashboard:'Your dashboard', welcome:'Welcome back', email:'Email address', password:'Password', fullName:'Full name', confirm:'Confirm password', create:'Create account', signIn:'Sign in', logout:'Log out', balance:'Account overview', status:'Account status', activity:'Recent activity', admin:'Admin panel', client:'Client dashboard', supportText:'Need help? Contact our support team.', noConfig:'Connect Supabase to enable real registration and login.', demo:'Preview mode', overview:'Overview', account:'Account', language:'Language', verify:'Check your email for a confirmation link, then sign in.',
+       myAccounts:'My Accounts',
 myBalances:'My Account Balances',
 makeDeposit:'Make a Deposit',
 depositHistory:'Deposit History',
