@@ -1011,7 +1011,7 @@ main.dashboard {
 /* Hero visual enhancement */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-art {
