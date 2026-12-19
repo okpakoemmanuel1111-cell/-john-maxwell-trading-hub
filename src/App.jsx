@@ -884,19 +884,20 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       <section className="market-ticker">
   <div className="ticker-heading">
     <span className="pulse"></span>
-    MARKET WATCH
+    LIVE MARKET WATCH
   </div>
 
-  <div className="ticker-items">
-    <div><strong>EUR/USD</strong><span>Forex</span></div>
-    <div><strong>GBP/USD</strong><span>Forex</span></div>
-    <div><strong>USD/JPY</strong><span>Forex</span></div>
-    <div><strong>BTC/USD</strong><span>Crypto</span></div>
-    <div><strong>ETH/USD</strong><span>Crypto</span></div>
+  <div className="tradingview-ticker">
+    <tv-ticker-tape
+      symbols="FX:EURUSD,FX:GBPUSD,FX:USDJPY,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"
+      hide-chart
+      item-size="compact"
+    ></tv-ticker-tape>
   </div>
 
   <p className="ticker-note">
-    Market instruments displayed for reference. Prices are not shown.
+    Market data powered by TradingView. Quotes may be delayed
+    depending on the data provider.
   </p>
 </section>
       <section className="features">
