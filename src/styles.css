@@ -1473,14 +1473,17 @@ main.dashboard {
 /* WORKSTATION KEYBOARD AND MOUSE */
 
 .hero .workstation-base {
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  width: 75%;
-  margin: 48px auto 0;
+  width: 100%;
+  min-height: 55px;
+  margin: 55px auto 15px;
   position: relative;
-  z-index: 2;
+  z-index: 20;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 .hero .computer-keyboard {
