@@ -887,15 +887,15 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     LIVE MARKET WATCH
   </div>
 
-  <div className="tradingview-ticker" key={page}>
+<div className="tradingview-ticker">
   <tv-ticker-tape
     symbols="FX:EURUSD,FX:GBPUSD,FX:USDJPY,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"
-    show-symbol-logo
-    color-theme="dark"
-    locale="en"
-  ></tv-ticker-tape>
+    hide-chart
+    item-size="compact"
+  >
+    Loading live market data...
+  </tv-ticker-tape>
 </div>
-
   <p className="ticker-note">
     Market data powered by TradingView. Quotes may be delayed
     depending on the data provider.
