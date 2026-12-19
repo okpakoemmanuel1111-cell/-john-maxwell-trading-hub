@@ -1128,10 +1128,18 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     <div><span>BTC/USD</span><b>Crypto</b></div>
   </div>
 
-  <svg viewBox="0 0 440 170" className="candle-chart" role="img" aria-label="Illustrative Forex candlestick chart">
-    <g stroke="#26364c" strokeWidth="1">
-      <path d="M0 35 H440 M0 75 H440 M0 115 H440 M0 155 H440"/>
-    </g>
+  
+<div className="chart-live-frame">
+  <iframe
+    src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"
+    title="Live EUR/USD TradingView Chart"
+    width="100%"
+    height="240"
+    frameBorder="0"
+    allowFullScreen
+  ></iframe>
+</div>
+  
     <g strokeWidth="2">
       <path d="M35 55 V125 M85 35 V100 M135 65 V145 M185 25 V105 M235 45 V120 M285 15 V90 M335 35 V110 M385 10 V80" stroke="#35c98b"/>
     </g>
