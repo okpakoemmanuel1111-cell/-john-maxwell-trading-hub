@@ -1132,7 +1132,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   
 <div className="chart-live-frame">
   <iframe
-    src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"
+    src={`https://www.tradingview.com/widgetembed/?symbol=${encodeURIComponent(selectedMarket)}&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en`}
     title="Live EUR/USD TradingView Chart"
     width="100%"
     height="240"
