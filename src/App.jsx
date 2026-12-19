@@ -1462,12 +1462,12 @@ connected and confident in managing their accounts.
     <div className="overview-stat">
       <span>Account Equity</span>
       <h2>$12,850.00</h2>
-      <small>Illustrative figure</small>
+      <small>Account overview</small>
     </div>
     <div className="overview-stat">
       <span>Trading Profit</span>
       <h2>+$1,250.00</h2>
-      <small>Illustrative figure</small>
+      <small>Sample positions</small>
     </div>
     <div className="overview-stat">
       <span>Open Trades</span>
@@ -1477,7 +1477,7 @@ connected and confident in managing their accounts.
     <div className="overview-stat">
       <span>Win Rate</span>
       <h2>78%</h2>
-      <small>Illustrative figure</small>
+      <small>Current positions</small>
     </div>
   </div>
 
