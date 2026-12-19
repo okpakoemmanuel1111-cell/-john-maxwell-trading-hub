@@ -1471,3 +1471,6 @@ main.dashboard {
   }
 }
 
+.hero .chart-card {
+  border: 10px solid gold !important;
+}
