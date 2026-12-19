@@ -1533,3 +1533,30 @@ main.dashboard {
     width: 145px;
   }
 }
+/* FORCE WORKSTATION ELEMENTS INTO VIEW */
+
+.hero-art {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible !important;
+}
+
+.hero-art .chart-card {
+  width: 100%;
+  z-index: 5;
+}
+
+.hero-art .workstation-base {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 60px !important;
+  margin-top: 50px !important;
+  position: relative !important;
+  z-index: 50 !important;
+}
