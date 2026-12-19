@@ -19,6 +19,7 @@ const [adminSupportNotice, setAdminSupportNotice] = useState('');
   const [videos, setVideos] = useState([]);
 const [videoTitle, setVideoTitle] = useState('');
 const [videoDescription, setVideoDescription] = useState('');
+  const [videoThumbnailUrl, setVideoThumbnailUrl] = useState('');
 const [videoType, setVideoType] = useState('upload');
 const [videoFile, setVideoFile] = useState(null);
 const [youtubeUrl, setYoutubeUrl] = useState('');
