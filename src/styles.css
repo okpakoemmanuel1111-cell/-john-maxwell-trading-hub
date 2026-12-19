@@ -1480,6 +1480,12 @@ main.dashboard {
     height: 220px;
   }
 }
+.hero-art .chart-card {
+  width: 100%;
+  max-width: 560px;
+  flex-shrink: 0;
+  z-index: 5;
+}
 /* WORKSTATION KEYBOARD AND MOUSE */
 
 .hero .workstation-base {
