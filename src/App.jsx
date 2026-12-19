@@ -1053,22 +1053,32 @@ async function updateWithdrawalStatus(withdrawalId, status) {
           ) : (
             videos.filter(video => video.is_published).map(video => (
               <article className="video-card" key={video.id}>
-                <div className="video-player">
-                  {video.video_type === 'upload' && video.playback_url ? (
-                    <video controls preload="metadata" src={video.playback_url}>
-                      Your browser does not support video playback.
-                    </video>
-                  ) : video.video_type === 'youtube' ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
-                      title={video.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  ) : (
-                    <p>Video is currently unavailable.</p>
-                  )}
-                </div>
+                
+<div className="video-player">
+  <img
+    src={video.thumbnail_url || (
+      video.video_type === 'youtube'
+        ? `https://img.youtube.com/vi/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}/hqdefault.jpg`
+        : ''
+    )}
+    alt={video.title}
+    className="video-thumbnail"
+    onError={e => e.currentTarget.style.display = 'none'}
+  />
+
+  {video.video_type === 'upload' && video.playback_url ? (
+    <video controls preload="metadata" src={video.playback_url}>
+      Your browser does not support video playback.
+    </video>
+  ) : video.video_type === 'youtube' ? (
+    <iframe
+      src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
+      title={video.title}
+      allowFullScreen
+    ></iframe>
+  ) : null}
+</div>
+
                 <div className="video-card-content">
                   <h2>{video.title}</h2>
                   <p>{video.description}</p>
