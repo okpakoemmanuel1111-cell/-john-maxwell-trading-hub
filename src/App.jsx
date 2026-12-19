@@ -881,6 +881,24 @@ async function updateWithdrawalStatus(withdrawalId, status) {
         <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> PROFESSIONAL TRADING PORTAL</div><h1>{t.hero.split('. ')[0]}.<br/><em>{t.hero.split('. ').slice(1).join('. ')}</em></h1><p>{t.sub}</p><div className="hero-actions"><button className="gold-btn" onClick={()=>go(signedIn?'dashboard':'signup')}>{t.getStarted}<ArrowUpRight size={18}/></button><button className="text-btn" onClick={()=>go('about')}>{t.learnMore}</button></div><div className="trust-row"><span><ShieldCheck size={17}/> Secure access</span><span><LockKeyhole size={16}/> Private account</span><span><Globe2 size={16}/> Global access</span></div></div>
         <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="chart-card"><div className="chart-head"><span>MARKET INSIGHT</span><span className="live-dot">● LIVE UI</span></div><div className="chart-value">Trading <b>Hub</b></div><div className="chart-sub">Your account, all in one place</div><svg viewBox="0 0 440 150" role="img" aria-label="Decorative rising chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d9ad55" stopOpacity=".3"/><stop offset="1" stopColor="#d9ad55" stopOpacity="0"/></linearGradient></defs><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8 V150 H0Z" fill="url(#area)"/><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8" fill="none" stroke="#e3b85f" strokeWidth="3" strokeLinecap="round"/></svg><div className="chart-foot"><span>ACCOUNT PORTAL</span><span>DESIGNED FOR ACCESS</span></div></div><div className="floating-chip"><TrendingUp size={18}/> <span>One hub.<br/><b>Clear oversight.</b></span></div></div>
       </section>
+      <section className="market-ticker">
+  <div className="ticker-heading">
+    <span className="pulse"></span>
+    MARKET WATCH
+  </div>
+
+  <div className="ticker-items">
+    <div><strong>EUR/USD</strong><span>Forex</span></div>
+    <div><strong>GBP/USD</strong><span>Forex</span></div>
+    <div><strong>USD/JPY</strong><span>Forex</span></div>
+    <div><strong>BTC/USD</strong><span>Crypto</span></div>
+    <div><strong>ETH/USD</strong><span>Crypto</span></div>
+  </div>
+
+  <p className="ticker-note">
+    Market instruments displayed for reference. Prices are not shown.
+  </p>
+</section>
       <section className="features">
   <div className="section-label">ABOUT JOHN MAXWELL TRADING HUB</div>
 
