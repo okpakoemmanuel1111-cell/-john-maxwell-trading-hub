@@ -1866,6 +1866,100 @@ connected and confident in managing their accounts.
                 <button className="gold-btn" onClick={() => updateWithdrawalStatus(withdrawal.id, 'approved')}>Approve</button>
                 <button className="outline-btn" onClick={() => updateWithdrawalStatus(withdrawal.id, 'rejected')}>Reject</button>
               </div>
+                  <div id="admin-videos" className="admin-section-card">
+        <h2>Video Management</h2>
+        <p className="muted">
+          Upload MP4 videos or add YouTube links for your visitors and clients.
+        </p>
+
+        <label>Video Title</label>
+        <input
+          value={videoTitle}
+          onChange={e => setVideoTitle(e.target.value)}
+          placeholder="Enter video title"
+        />
+
+        <label>Video Description</label>
+        <textarea
+          value={videoDescription}
+          onChange={e => setVideoDescription(e.target.value)}
+          placeholder="Describe this video..."
+          rows="3"
+        />
+
+        <label>Video Type</label>
+        <select
+          value={videoType}
+          onChange={e => setVideoType(e.target.value)}
+        >
+          <option value="upload">Upload MP4 Video</option>
+          <option value="youtube">YouTube Link</option>
+        </select>
+
+        {videoType === 'upload' ? (
+          <>
+            <label>Select MP4 Video (Maximum 50 MB)</label>
+            <input
+              type="file"
+              accept="video/mp4"
+              onChange={e => setVideoFile(e.target.files?.[0] || null)}
+            />
+          </>
+        ) : (
+          <>
+            <label>YouTube URL</label>
+            <input
+              value={youtubeUrl}
+              onChange={e => setYoutubeUrl(e.target.value)}
+              placeholder="Paste YouTube video link"
+            />
+          </>
+        )}
+
+        <button
+          className="gold-btn"
+          onClick={saveVideo}
+          disabled={videoLoading}
+        >
+          {videoLoading ? 'Saving Video...' : 'Save Video'}
+        </button>
+
+        {videoNotice && <p className="notice">{videoNotice}</p>}
+
+        <h3>Uploaded Videos</h3>
+
+        {videos.length === 0 && (
+          <p className="muted">No videos added yet.</p>
+        )}
+
+        {videos.map(video => (
+          <div className="admin-record" key={video.id}>
+            <div>
+              <h3>{video.title}</h3>
+              <p>{video.description}</p>
+              <p>
+                Status: {video.is_published ? 'Published' : 'Unpublished'}
+              </p>
+            </div>
+
+            <div className="action-row">
+              <button
+                className="gold-btn"
+                onClick={() => toggleVideoPublish(video)}
+              >
+                {video.is_published ? 'Unpublish' : 'Publish'}
+              </button>
+
+              <button
+                className="outline-btn"
+                onClick={() => deleteVideo(video)}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
             )}
           </div>
         ))}
