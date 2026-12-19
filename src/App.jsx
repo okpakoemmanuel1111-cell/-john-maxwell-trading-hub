@@ -1678,6 +1678,7 @@ connected and confident in managing their accounts.
       <a href="#admin-deposits">Deposits</a>
       <a href="#admin-withdrawals">Withdrawals</a>
       <a href="#admin-balances">Account Balances</a>
+      <a href="#admin-videos">Videos</a>
 
       <p className="sidebar-label">ACCOUNT</p>
       <button onClick={() => go('dashboard')}>Client Dashboard</button>
