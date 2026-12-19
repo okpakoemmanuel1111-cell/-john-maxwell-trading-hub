@@ -1130,6 +1130,39 @@ connected and confident in managing their accounts.
       text="Use the platform across your phone, tablet and computer."/>
   </div>
 </section>
+      <section className="home-videos">
+  <div className="section-label">LEARN WITH JOHN MAXWELL TRADING HUB</div>
+  <h2>Knowledge today. Smarter trading tomorrow.</h2>
+  <p>Explore educational videos, market insights and practical trading lessons.</p>
+
+  <div className="video-grid">
+    {videos.filter(video => video.is_published).slice(0, 3).map(video => (
+      <article className="video-card" key={video.id}>
+        <div className="video-player">
+          {video.video_type === 'upload' && video.playback_url ? (
+            <video controls preload="metadata" src={video.playback_url} />
+          ) : video.video_type === 'youtube' ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
+              title={video.title}
+              allowFullScreen
+            ></iframe>
+          ) : (
+            <p>Video unavailable.</p>
+          )}
+        </div>
+        <div className="video-card-content">
+          <h2>{video.title}</h2>
+          <p>{video.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <button className="gold-btn" onClick={() => go('videos')}>
+    EXPLORE ALL VIDEOS <ArrowUpRight size={18}/>
+  </button>
+</section>
     </main>}
     
 <section className="public-activity">
