@@ -1536,10 +1536,9 @@ main.dashboard {
 /* FORCE WORKSTATION ELEMENTS INTO VIEW */
 
 .hero-art {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center;
+  display: block !important;
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   overflow: visible !important;
 }
