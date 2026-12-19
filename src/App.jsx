@@ -1130,10 +1130,10 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   </div>
 
   <div className="market-selector">
-  <button onClick={() => setSelectedMarket('FX:EURUSD')}>EUR/USD</button>
-  <button onClick={() => setSelectedMarket('FX:GBPUSD')}>GBP/USD</button>
-  <button onClick={() => setSelectedMarket('BITSTAMP:BTCUSD')}>BTC/USD</button>
-  <button onClick={() => setSelectedMarket('BITSTAMP:ETHUSD')}>ETH/USD</button>
+  <button className={selectedMarket === 'FX:EURUSD' ? 'active' : ''} onClick={() => setSelectedMarket('FX:EURUSD')}>EUR/USD</button>
+  <button className={selectedMarket === 'FX:GBPUSD' ? 'active' : ''} onClick={() => setSelectedMarket('FX:GBPUSD')}>GBP/USD</button>
+  <button className={selectedMarket === 'BITSTAMP:BTCUSD' ? 'active' : ''} onClick={() => setSelectedMarket('BITSTAMP:BTCUSD')}>BTC/USD</button>
+  <button className={selectedMarket === 'BITSTAMP:ETHUSD' ? 'active' : ''} onClick={() => setSelectedMarket('BITSTAMP:ETHUSD')}>ETH/USD</button>
 </div>
 <div className="chart-live-frame">
   <iframe
