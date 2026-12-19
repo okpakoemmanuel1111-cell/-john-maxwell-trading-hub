@@ -1396,3 +1396,73 @@ main.dashboard {
   background: #d9ad55;
   color: #071326;
 }
+
+/* JOHN MAXWELL TRADING WORKSTATION */
+
+.hero-art {
+  perspective: 1200px;
+}
+
+.hero .chart-card {
+  background: linear-gradient(145deg, #14243a, #050d19);
+  border: 5px solid #26364b;
+  border-bottom: 9px solid #18283b;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow:
+    0 0 0 2px rgba(217,173,85,0.8),
+    0 0 35px rgba(217,173,85,0.2),
+    0 30px 65px rgba(0,0,0,0.65);
+  position: relative;
+}
+
+.hero .chart-card::after {
+  content: "";
+  position: absolute;
+  width: 24%;
+  height: 22px;
+  background: linear-gradient(180deg, #26364b, #101b2b);
+  bottom: -30px;
+  left: 38%;
+  border-radius: 0 0 5px 5px;
+}
+
+.hero .chart-card::before {
+  content: "";
+  position: absolute;
+  width: 42%;
+  height: 9px;
+  background: linear-gradient(90deg, #26364b, #d9ad55, #26364b);
+  bottom: -38px;
+  left: 29%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.hero .chart-live-frame {
+  border: 2px solid rgba(217,173,85,0.45);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #050d19;
+  box-shadow: 0 0 20px rgba(217,173,85,0.12);
+}
+
+.hero .chart-live-frame iframe {
+  display: block;
+  border: 0;
+}
+
+.hero .floating-chip {
+  box-shadow: 0 12px 35px rgba(217,173,85,0.2);
+}
+
+@media (max-width: 600px) {
+  .hero .chart-card {
+    padding: 14px;
+    border-width: 3px;
+  }
+
+  .hero .chart-live-frame iframe {
+    height: 220px;
+  }
+}
