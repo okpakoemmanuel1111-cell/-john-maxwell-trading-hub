@@ -1155,18 +1155,26 @@ connected and confident in managing their accounts.
     {videos.filter(video => video.is_published).slice(0, 3).map(video => (
       <article className="video-card" key={video.id}>
         <div className="video-player">
-          {video.video_type === 'upload' && video.playback_url ? (
-            <video controls preload="metadata" src={video.playback_url} />
-          ) : video.video_type === 'youtube' ? (
-            <iframe
-              src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
-              title={video.title}
-              allowFullScreen
-            ></iframe>
-          ) : (
-            <p>Video unavailable.</p>
-          )}
-        </div>
+  {video.video_type === 'youtube' && (
+    <img
+      src={video.thumbnail_url}
+      alt={video.title}
+      className="video-thumbnail"
+    />
+  )}
+
+  {video.video_type === 'upload' && video.playback_url ? (
+    <video controls preload="metadata" src={video.playback_url} />
+  ) : video.video_type === 'youtube' ? (
+    <iframe
+      src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
+      title={video.title}
+      allowFullScreen
+    ></iframe>
+  ) : (
+    <p>Video unavailable.</p>
+  )}
+</div>
         <div className="video-card-content">
           <h2>{video.title}</h2>
           <p>{video.description}</p>
