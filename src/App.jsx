@@ -1498,7 +1498,7 @@ connected and confident in managing their accounts.
   <div className="trading-preview">
     <div className="trading-preview-heading">
       <h3>{t.openPositions}</h3>
-      <span>Sample positions</span>
+      <span>Current positions</span>
     </div>
     <div className="sample-trade">
       <div><strong>EUR/USD</strong><small>BUY · 0.20 lots</small></div>
