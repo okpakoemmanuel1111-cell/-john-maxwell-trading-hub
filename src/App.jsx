@@ -24,6 +24,7 @@ const [videoType, setVideoType] = useState('upload');
 const [videoFile, setVideoFile] = useState(null);
 const [youtubeUrl, setYoutubeUrl] = useState('');
 const [videoLoading, setVideoLoading] = useState(false);
+  const [playingVideoId, setPlayingVideoId] = useState(null);
 const [videoNotice, setVideoNotice] = useState('');
   useEffect(() => {
   if (!isSupabaseConfigured) return;
