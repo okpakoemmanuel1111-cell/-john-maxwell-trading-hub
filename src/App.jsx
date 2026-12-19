@@ -887,10 +887,14 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   <h2>A clearer approach to your trading experience.</h2>
 
   <p className="about-description">
-    John Maxwell Trading Hub provides a central online platform
-    for client access, account information, market insights and
-    customer support. Our goal is to make your online trading
-    experience more organised, accessible and transparent.
+    John Maxwell Trading Hub is a modern digital platform
+dedicated to delivering a seamless and professional client
+experience. It brings together essential account information,
+trading resources and personalised support in one accessible
+environment. Through a commitment to transparency, efficiency
+and effective communication, we aim to provide clients with
+the tools and information they need to remain informed,
+connected and confident in managing their accounts.
   </p>
 
   <button className="gold-btn" onClick={() => go('about')}>
