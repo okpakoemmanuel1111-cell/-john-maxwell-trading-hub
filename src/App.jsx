@@ -8,6 +8,7 @@ const languages = [{code:'en',label:'English'},{code:'pt',label:'Português'},{c
 export default function App() {
   const [lang,setLang] = useState('en');
   const [page,setPage] = useState('home');
+  const [selectedMarket, setSelectedMarket] = useState('FX:EURUSD');
   const [session,setSession] = useState(null);
   const [profile,setProfile] = useState(null);
   const [publicWithdrawals, setPublicWithdrawals] = useState([]);
