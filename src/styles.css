@@ -1367,3 +1367,26 @@ main.dashboard {
   height: 240px;
   border: 0;
 }
+.market-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.market-selector button {
+  background: #10243a;
+  color: #d9ad55;
+  border: 1px solid rgba(217, 173, 85, 0.35);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.market-selector button:hover {
+  background: #d9ad55;
+  color: #071326;
+}
