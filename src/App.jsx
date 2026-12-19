@@ -1026,6 +1026,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       <button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
       <nav className={mobileOpen?'nav open':'nav'}>
         <button onClick={()=>go('home')}>{t.home}</button><button onClick={()=>go('about')}>{t.about}</button><button onClick={()=>go('support')}>{t.support}</button>
+<button onClick={()=>go('videos')}>Videos</button>
         <label className="language"><Globe2 size={16}/><select value={lang} onChange={e=>setLang(e.target.value)} aria-label={t.language}>{languages.map(l=><option key={l.code} value={l.code}>{l.label}</option>)}</select></label>
         {signedIn ? <button className="nav-cta" onClick={()=>go('dashboard')}>{t.dashboard}</button> : <><button className="login-link" onClick={()=>go('login')}>{t.login}</button><button className="nav-cta" onClick={()=>go('signup')}>{t.signup}</button></>}
       </nav>
