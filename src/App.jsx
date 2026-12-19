@@ -1153,6 +1153,21 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   </div>
 </div>
 
+<div className="market-float market-float-one">
+  <strong>EUR/USD</strong>
+  <span className="up">▲ Bullish movement</span>
+</div>
+
+<div className="market-float market-float-two">
+  <strong>GBP/USD</strong>
+  <span className="down">▼ Bearish movement</span>
+</div>
+
+<div className="market-float market-float-three">
+  <strong>BTC/USD</strong>
+  <span className="up">▲ Market watch</span>
+</div>
+          
 <div className="floating-chip">
   <TrendingUp size={22}/>
   <span>
