@@ -1169,27 +1169,42 @@ connected and confident in managing their accounts.
   <div className="video-grid">
     {videos.filter(video => video.is_published).slice(0, 3).map(video => (
       <article className="video-card" key={video.id}>
-        <div className="video-player">
-  {video.video_type === 'youtube' && (
-    <img
-      src={video.thumbnail_url}
-      alt={video.title}
-      className="video-thumbnail"
-    />
-  )}
-
+        
+<div className="video-player">
   {video.video_type === 'upload' && video.playback_url ? (
-    <video controls preload="metadata" src={video.playback_url} />
+    <video
+      controls
+      preload="metadata"
+      poster={video.thumbnail_url || undefined}
+      src={video.playback_url}
+    />
   ) : video.video_type === 'youtube' ? (
-    <iframe
-      src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
-      title={video.title}
-      allowFullScreen
-    ></iframe>
+    playingVideoId === video.id ? (
+      <iframe
+        src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}?autoplay=1`}
+        title={video.title}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+      ></iframe>
+    ) : (
+      <button
+        className="video-thumbnail-button"
+        onClick={() => setPlayingVideoId(video.id)}
+        aria-label={`Play ${video.title}`}
+      >
+        <img
+          src={video.thumbnail_url}
+          alt={video.title}
+          className="video-thumbnail"
+        />
+        <span className="video-play-icon">▶</span>
+      </button>
+    )
   ) : (
     <p>Video unavailable.</p>
   )}
 </div>
+
         <div className="video-card-content">
           <h2>{video.title}</h2>
           <p>{video.description}</p>
