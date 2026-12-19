@@ -16,6 +16,14 @@ const [publicDeposits, setPublicDeposits] = useState([]);
 const [adminSupportLoading, setAdminSupportLoading] = useState(false);
 const [adminReply, setAdminReply] = useState({});
 const [adminSupportNotice, setAdminSupportNotice] = useState('');
+  const [videos, setVideos] = useState([]);
+const [videoTitle, setVideoTitle] = useState('');
+const [videoDescription, setVideoDescription] = useState('');
+const [videoType, setVideoType] = useState('upload');
+const [videoFile, setVideoFile] = useState(null);
+const [youtubeUrl, setYoutubeUrl] = useState('');
+const [videoLoading, setVideoLoading] = useState(false);
+const [videoNotice, setVideoNotice] = useState('');
   useEffect(() => {
   if (!isSupabaseConfigured) return;
 
