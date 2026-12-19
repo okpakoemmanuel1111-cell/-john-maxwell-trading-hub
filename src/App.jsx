@@ -1152,7 +1152,16 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     <span>FOREX & CRYPTO</span>
   </div>
 </div>
-<div className="floating-chip"><TrendingUp size={18}/> <span>One hub.<br/><b>Clear oversight.</b></span></div></div>
+
+<div className="floating-chip">
+  <TrendingUp size={22}/>
+  <span>
+    MARKET INSIGHT
+    <br/>
+    <b>Smarter market decisions.</b>
+  </span>
+</div>
+        </div>
       </section>
       <section className="market-ticker">
   <div className="ticker-heading">
