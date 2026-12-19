@@ -985,4 +985,45 @@ main.dashboard {
     font-size: 23px;
   }
 }
+/* JOHN MAXWELL TRADING HUB - HOMEPAGE ENHANCEMENT */
 
+.about-description {
+  max-width: 750px;
+  color: #aeb9c8;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.features {
+  background: linear-gradient(135deg, #0b1c30, #102944);
+}
+
+.feature-card {
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
+
+/* Hero visual enhancement */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art {
+  isolation: isolate;
+}
+
+.hero .chart-card {
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 600px) {
+  .about-description {
+    font-size: 14px;
+  }
+}
