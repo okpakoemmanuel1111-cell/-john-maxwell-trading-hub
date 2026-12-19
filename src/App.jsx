@@ -1140,23 +1140,11 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   ></iframe>
 </div>
   
-    <g strokeWidth="2">
-      <path d="M35 55 V125 M85 35 V100 M135 65 V145 M185 25 V105 M235 45 V120 M285 15 V90 M335 35 V110 M385 10 V80" stroke="#35c98b"/>
-    </g>
-    <g>
-      <rect x="25" y="75" width="20" height="35" fill="#35c98b"/>
-      <rect x="75" y="50" width="20" height="35" fill="#35c98b"/>
-      <rect x="125" y="85" width="20" height="40" fill="#e45d67"/>
-      <rect x="175" y="45" width="20" height="40" fill="#35c98b"/>
-      <rect x="225" y="65" width="20" height="35" fill="#e45d67"/>
-      <rect x="275" y="35" width="20" height="40" fill="#35c98b"/>
-      <rect x="325" y="55" width="20" height="35" fill="#35c98b"/>
-      <rect x="375" y="25" width="20" height="35" fill="#35c98b"/>
-    </g>
-  </svg>
+    
+      
 
   <div className="chart-foot">
-    <span>ILLUSTRATIVE MARKET GRAPHIC</span>
+    <span>LIVE MARKET CHART</span>
     <span>FOREX & CRYPTO</span>
   </div>
 </div>
