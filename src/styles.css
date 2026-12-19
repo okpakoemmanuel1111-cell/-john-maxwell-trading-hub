@@ -1397,56 +1397,58 @@ main.dashboard {
   color: #071326;
 }
 
+
 /* JOHN MAXWELL TRADING WORKSTATION */
 
 .hero-art {
+  isolation: isolate;
   perspective: 1200px;
 }
 
 .hero .chart-card {
+  position: relative;
+  overflow: visible;
   background: linear-gradient(145deg, #14243a, #050d19);
-  border: 5px solid #26364b;
-  border-bottom: 9px solid #18283b;
+  border: 7px solid #26364b;
   border-radius: 18px;
   padding: 22px;
   box-shadow:
-    0 0 0 2px rgba(217,173,85,0.8),
-    0 0 35px rgba(217,173,85,0.2),
-    0 30px 65px rgba(0,0,0,0.65);
-  position: relative;
-  overflow: visible;
+    0 0 0 2px #d9ad55,
+    0 0 30px rgba(217,173,85,0.3),
+    0 25px 65px rgba(0,0,0,0.65);
 }
 
-
-.hero .chart-card::after {
-  content: "";
-  position: absolute;
-  width: 24%;
-  height: 22px;
-  background: linear-gradient(180deg, #26364b, #101b2b);
-  bottom: -30px;
-  left: 38%;
-  border-radius: 0 0 5px 5px;
-}
-
+/* Monitor stand */
 .hero .chart-card::before {
   content: "";
   position: absolute;
-  width: 42%;
-  height: 9px;
-  background: linear-gradient(90deg, #26364b, #d9ad55, #26364b);
-  bottom: -38px;
+  top: 100%;
+  left: 44%;
+  width: 12%;
+  height: 32px;
+  background: linear-gradient(90deg, #18283b, #536176, #18283b);
+  border-radius: 0 0 5px 5px;
+}
+
+/* Monitor base */
+.hero .chart-card::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 30px);
   left: 29%;
+  width: 42%;
+  height: 10px;
+  background: linear-gradient(90deg, #26364b, #d9ad55, #26364b);
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.5);
 }
 
 .hero .chart-live-frame {
-  border: 2px solid rgba(217,173,85,0.45);
+  border: 2px solid rgba(217,173,85,0.55);
   border-radius: 8px;
   overflow: hidden;
   background: #050d19;
-  box-shadow: 0 0 20px rgba(217,173,85,0.12);
+  box-shadow: 0 0 20px rgba(217,173,85,0.15);
 }
 
 .hero .chart-live-frame iframe {
@@ -1455,13 +1457,13 @@ main.dashboard {
 }
 
 .hero .floating-chip {
-  box-shadow: 0 12px 35px rgba(217,173,85,0.2);
+  box-shadow: 0 12px 35px rgba(217,173,85,0.25);
 }
 
 @media (max-width: 600px) {
   .hero .chart-card {
-    padding: 14px;
-    border-width: 3px;
+    padding: 12px;
+    border-width: 4px;
   }
 
   .hero .chart-live-frame iframe {
