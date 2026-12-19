@@ -1280,3 +1280,73 @@ main.dashboard {
   padding: 15px 18px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
 }
+
+/* Floating Forex market indicators */
+.market-float {
+  position: absolute;
+  z-index: 3;
+  background: #10243a;
+  border: 1px solid #d9ad5555;
+  border-radius: 9px;
+  padding: 12px 15px;
+  box-shadow: 0 12px 30px #0007;
+  min-width: 125px;
+}
+
+.market-float strong {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+}
+
+.market-float span {
+  display: block;
+  color: #9eacbd;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.market-float .up {
+  color: #35c98b;
+}
+
+.market-float .down {
+  color: #e45d67;
+}
+
+.market-float-one {
+  top: 12px;
+  left: -25px;
+}
+
+.market-float-two {
+  top: 75px;
+  right: -30px;
+}
+
+.market-float-three {
+  bottom: 5px;
+  left: 5px;
+}
+
+@media(max-width:520px) {
+  .market-float {
+    padding: 9px 11px;
+    min-width: 105px;
+  }
+
+  .market-float-one {
+    left: -5px;
+    top: 0;
+  }
+
+  .market-float-two {
+    right: -5px;
+    top: 48px;
+  }
+
+  .market-float-three {
+    left: 0;
+    bottom: 0;
+  }
+}
