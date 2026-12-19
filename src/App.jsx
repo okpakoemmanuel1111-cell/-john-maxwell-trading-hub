@@ -969,7 +969,7 @@ connected and confident in managing their accounts.
 </section>
     
 
-    {page==='about' && <main className="simple-page"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>Designed for a more organised trading experience.</h1><p>John Maxwell Trading Hub provides a central online portal for client access, account information and support. The portal interface does not promise investment returns or execute trades.</p><button className="gold-btn" onClick={()=>go('signup')}>{t.getStarted}<ArrowUpRight size={18}/></button></main>}
+    {page==='about' && <main className="simple-page"><div className="eyebrow">ABOUT THE PLATFORM</div><h1>Designed for a more organised trading experience.</h1><p>John Maxwell Trading Hub is a modern digital platform dedicated to delivering a seamless and professional client experience. It brings together essential account information, trading resources and personalised support in one accessible environment. Through a commitment to transparency, efficiency and effective communication, we aim to provide clients with the tools and information they need to remain informed, connected and confident in managing their accounts.</p><button className="gold-btn" onClick={()=>go('signup')}>{t.getStarted}<ArrowUpRight size={18}/></button></main>}
     
 {page === 'support' && (
   <main className="simple-page">
