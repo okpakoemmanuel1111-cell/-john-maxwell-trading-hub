@@ -1108,7 +1108,51 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     {page==='home' && <main>
       <section className="hero">
         <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> PROFESSIONAL TRADING PORTAL</div><h1>{t.hero.split('. ')[0]}.<br/><em>{t.hero.split('. ').slice(1).join('. ')}</em></h1><p>{t.sub}</p><div className="hero-actions"><button className="gold-btn" onClick={()=>go(signedIn?'dashboard':'signup')}>{t.getStarted}<ArrowUpRight size={18}/></button><button className="text-btn" onClick={()=>go('about')}>{t.learnMore}</button></div><div className="trust-row"><span><ShieldCheck size={17}/> Secure access</span><span><LockKeyhole size={16}/> Private account</span><span><Globe2 size={16}/> Global access</span></div></div>
-        <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="chart-card"><div className="chart-head"><span>MARKET INSIGHT</span><span className="live-dot">● LIVE UI</span></div><div className="chart-value">Trading <b>Hub</b></div><div className="chart-sub">Your account, all in one place</div><svg viewBox="0 0 440 150" role="img" aria-label="Decorative rising chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d9ad55" stopOpacity=".3"/><stop offset="1" stopColor="#d9ad55" stopOpacity="0"/></linearGradient></defs><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8 V150 H0Z" fill="url(#area)"/><path d="M0 120 C35 110 38 90 70 100 S110 120 145 80 S190 95 220 60 S270 85 300 48 S350 65 380 25 S415 35 440 8" fill="none" stroke="#e3b85f" strokeWidth="3" strokeLinecap="round"/></svg><div className="chart-foot"><span>ACCOUNT PORTAL</span><span>DESIGNED FOR ACCESS</span></div></div><div className="floating-chip"><TrendingUp size={18}/> <span>One hub.<br/><b>Clear oversight.</b></span></div></div>
+        <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="chart-card"><div className="chart-head"><span>MARKET INSIGHT</span><span className="live-dot">● LIVE UI</span></div><div className="chart-value">Trading <b>Hub</b></div>
+<div className="chart-card">
+  <div className="chart-head">
+    <span>MARKET OVERVIEW</span>
+    <span className="live-dot">● MARKET VISUAL</span>
+  </div>
+
+  <div className="chart-value">
+    Forex <b>Markets</b>
+  </div>
+  <div className="chart-sub">
+    Market movement at a glance
+  </div>
+
+  <div className="market-pairs">
+    <div><span>EUR/USD</span><b>Forex</b></div>
+    <div><span>GBP/USD</span><b>Forex</b></div>
+    <div><span>BTC/USD</span><b>Crypto</b></div>
+  </div>
+
+  <svg viewBox="0 0 440 170" className="candle-chart" role="img" aria-label="Illustrative Forex candlestick chart">
+    <g stroke="#26364c" strokeWidth="1">
+      <path d="M0 35 H440 M0 75 H440 M0 115 H440 M0 155 H440"/>
+    </g>
+    <g strokeWidth="2">
+      <path d="M35 55 V125 M85 35 V100 M135 65 V145 M185 25 V105 M235 45 V120 M285 15 V90 M335 35 V110 M385 10 V80" stroke="#35c98b"/>
+    </g>
+    <g>
+      <rect x="25" y="75" width="20" height="35" fill="#35c98b"/>
+      <rect x="75" y="50" width="20" height="35" fill="#35c98b"/>
+      <rect x="125" y="85" width="20" height="40" fill="#e45d67"/>
+      <rect x="175" y="45" width="20" height="40" fill="#35c98b"/>
+      <rect x="225" y="65" width="20" height="35" fill="#e45d67"/>
+      <rect x="275" y="35" width="20" height="40" fill="#35c98b"/>
+      <rect x="325" y="55" width="20" height="35" fill="#35c98b"/>
+      <rect x="375" y="25" width="20" height="35" fill="#35c98b"/>
+    </g>
+  </svg>
+
+  <div className="chart-foot">
+    <span>ILLUSTRATIVE MARKET GRAPHIC</span>
+    <span>FOREX & CRYPTO</span>
+  </div>
+</div>
+<div className="floating-chip"><TrendingUp size={18}/> <span>One hub.<br/><b>Clear oversight.</b></span></div></div>
       </section>
       <section className="market-ticker">
   <div className="ticker-heading">
