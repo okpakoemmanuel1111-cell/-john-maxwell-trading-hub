@@ -314,7 +314,9 @@ async function loadClientSupportMessages() {
     return () => subscription.unsubscribe();
   },[]);
   useEffect(() => {
- }, []); 
+  if (!supabase) return;
+  loadVideos();
+}, [page, profile?.role]); 
 async function loadAdminSupportMessages() {
   if (profile?.role !== 'admin' || !supabase) return;
 
