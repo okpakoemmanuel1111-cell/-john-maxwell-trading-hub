@@ -1487,18 +1487,20 @@ main.dashboard {
 }
 
 .hero .computer-keyboard {
-  width: 190px;
-  height: 17px;
-  display: flex;
+  display: flex !important;
+  width: 220px;
+  height: 28px;
   align-items: center;
   justify-content: space-evenly;
-  gap: 3px;
-  padding: 4px 7px;
-  background: linear-gradient(180deg, #34465d, #101b2b);
-  border: 1px solid rgba(217,173,85,.65);
-  border-radius: 5px 5px 9px 9px;
-  box-shadow: 0 7px 12px rgba(0,0,0,.45);
-}
+  gap: 4px;
+  padding: 5px 9px;
+  background: linear-gradient(180deg, #536176, #101b2b);
+  border: 2px solid #d9ad55;
+  border-radius: 6px 6px 10px 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.65);
+  visibility: visible !important;
+  opacity: 1 !important;
+  }
 
 .hero .computer-keyboard span {
   flex: 1;
