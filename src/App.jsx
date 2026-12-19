@@ -1453,7 +1453,7 @@ connected and confident in managing their accounts.
     <div>
       <span className="section-label">TRADING OVERVIEW</span>
       <h2>Portfolio Performance</h2>
-      <p className="muted">Illustrative trading figures</p>
+      <p className="muted">Your trading performance at a glance</p>
     </div>
     <span className="market-status">Market Overview</span>
   </div>
