@@ -1971,6 +1971,12 @@ connected and confident in managing their accounts.
           placeholder="Describe this video..."
           rows="3"
         />
+        <label>Thumbnail Image URL (Optional)</label>
+<input
+  value={videoThumbnailUrl}
+  onChange={e => setVideoThumbnailUrl(e.target.value)}
+  placeholder="Paste thumbnail image URL"
+ />
 
         <label>Video Type</label>
         <select value={videoType} onChange={e => setVideoType(e.target.value)}>
