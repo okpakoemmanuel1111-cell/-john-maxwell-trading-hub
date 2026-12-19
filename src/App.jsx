@@ -1032,6 +1032,48 @@ async function updateWithdrawalStatus(withdrawalId, status) {
       </nav>
     </header>
 
+    
+    {page === 'videos' && (
+      <main className="public-videos">
+        <section className="section-heading">
+          <span className="eyebrow">JOHN MAXWELL TRADING HUB</span>
+          <h1>Videos & Learning Resources</h1>
+          <p>Explore our trading videos, market insights and educational resources.</p>
+        </section>
+
+        <section className="video-grid">
+          {videos.filter(video => video.is_published).length === 0 ? (
+            <p>No videos are available yet. Please check back soon.</p>
+          ) : (
+            videos.filter(video => video.is_published).map(video => (
+              <article className="video-card" key={video.id}>
+                <div className="video-player">
+                  {video.video_type === 'upload' && video.playback_url ? (
+                    <video controls preload="metadata" src={video.playback_url}>
+                      Your browser does not support video playback.
+                    </video>
+                  ) : video.video_type === 'youtube' ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${video.video_url.split('v=')[1]?.split('&')[0] || video.video_url.split('/').pop().split('?')[0]}`}
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
+                  ) : (
+                    <p>Video is currently unavailable.</p>
+                  )}
+                </div>
+                <div className="video-card-content">
+                  <h2>{video.title}</h2>
+                  <p>{video.description}</p>
+                </div>
+              </article>
+            ))
+          )}
+        </section>
+      </main>
+    )}
+
     {page==='home' && <main>
       <section className="hero">
         <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> PROFESSIONAL TRADING PORTAL</div><h1>{t.hero.split('. ')[0]}.<br/><em>{t.hero.split('. ').slice(1).join('. ')}</em></h1><p>{t.sub}</p><div className="hero-actions"><button className="gold-btn" onClick={()=>go(signedIn?'dashboard':'signup')}>{t.getStarted}<ArrowUpRight size={18}/></button><button className="text-btn" onClick={()=>go('about')}>{t.learnMore}</button></div><div className="trust-row"><span><ShieldCheck size={17}/> Secure access</span><span><LockKeyhole size={16}/> Private account</span><span><Globe2 size={16}/> Global access</span></div></div>
