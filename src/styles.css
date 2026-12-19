@@ -1401,8 +1401,16 @@ main.dashboard {
 /* JOHN MAXWELL TRADING WORKSTATION */
 
 .hero-art {
+  position: relative;
   isolation: isolate;
   perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
 }
 
 .hero .chart-card {
