@@ -1027,3 +1027,63 @@ main.dashboard {
     font-size: 14px;
   }
 }
+/* MARKET WATCH TICKER */
+
+.market-ticker {
+  padding: 28px 9%;
+  background: #091a2c;
+  border-top: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.ticker-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d9b467;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.ticker-items {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.ticker-items div {
+  padding: 15px;
+  background: #10243a;
+  border: 1px solid #ffffff12;
+  border-radius: 5px;
+}
+
+.ticker-items strong,
+.ticker-items span {
+  display: block;
+}
+
+.ticker-items strong {
+  color: #f4f2ed;
+  font: 700 16px Manrope, sans-serif;
+}
+
+.ticker-items span {
+  color: #9eacbd;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.ticker-note {
+  color: #8797aa;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+  .ticker-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
