@@ -1511,12 +1511,15 @@ main.dashboard {
 }
 
 .hero .computer-mouse {
-  width: 24px;
-  height: 34px;
-  background: linear-gradient(90deg, #26364b, #64758a, #26364b);
-  border: 1px solid #d9ad55;
+  display: block !important;
+  width: 32px;
+  height: 45px;
+  background: linear-gradient(90deg, #26364b, #aab4c2, #26364b);
+  border: 2px solid #d9ad55;
   border-radius: 50% 50% 45% 45%;
-  box-shadow: 0 5px 12px rgba(0,0,0,.4);
+  box-shadow: 0 7px 15px rgba(0,0,0,.6);
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 @media (max-width: 600px) {
