@@ -1540,7 +1540,7 @@ main.dashboard {
 
 @media (max-width: 600px) {
   .hero .workstation-base {
-    margin-top: 42px;
+    margin-top: 12px;
     width: 90%;
     gap: 10px;
   }
