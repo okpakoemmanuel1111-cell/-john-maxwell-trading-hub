@@ -1535,27 +1535,3 @@ main.dashboard {
 }
 /* FORCE WORKSTATION ELEMENTS INTO VIEW */
 
-.hero-art {
-  display: block !important;
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  overflow: visible !important;
-}
-
-.hero-art .chart-card {
-  width: 100%;
-  z-index: 5;
-}
-
-.hero-art .workstation-base {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 20px;
-  width: 100% !important;
-  min-height: 55px;
-  margin: 12px auto 25px !important;
-  position: relative !important;
-  z-index: 50 !important;
-}
