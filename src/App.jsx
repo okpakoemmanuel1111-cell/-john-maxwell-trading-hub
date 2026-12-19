@@ -1484,7 +1484,7 @@ connected and confident in managing their accounts.
   <div className="trading-preview" id="client-trading">
     <div className="trading-preview-heading">
       <h3>{t.tradingPerformance}</h3>
-      <span>Illustrative chart</span>
+      <span>Performance history</span>
     </div>
     <div className="performance-chart">
       <svg viewBox="0 0 600 190" role="img" aria-label="Illustrative rising performance chart">
