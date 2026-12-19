@@ -1186,3 +1186,42 @@ main.dashboard {
   border: 0;
   display: block;
 }
+
+.video-thumbnail-button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #050b16;
+  display: block;
+}
+
+.video-thumbnail-button .video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #d6ad60;
+  color: #071326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.video-thumbnail-button:hover .video-play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
