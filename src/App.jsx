@@ -1108,7 +1108,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
     {page==='home' && <main>
       <section className="hero">
         <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> PROFESSIONAL TRADING PORTAL</div><h1>{t.hero.split('. ')[0]}.<br/><em>{t.hero.split('. ').slice(1).join('. ')}</em></h1><p>{t.sub}</p><div className="hero-actions"><button className="gold-btn" onClick={()=>go(signedIn?'dashboard':'signup')}>{t.getStarted}<ArrowUpRight size={18}/></button><button className="text-btn" onClick={()=>go('about')}>{t.learnMore}</button></div><div className="trust-row"><span><ShieldCheck size={17}/> Secure access</span><span><LockKeyhole size={16}/> Private account</span><span><Globe2 size={16}/> Global access</span></div></div>
-        <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="chart-card"><div className="chart-head"><span>MARKET INSIGHT</span><span className="live-dot">● LIVE UI</span></div><div className="chart-value">Trading <b>Hub</b></div>
+        <div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
 <div className="chart-card">
   <div className="chart-head">
     <span>MARKET OVERVIEW</span>
