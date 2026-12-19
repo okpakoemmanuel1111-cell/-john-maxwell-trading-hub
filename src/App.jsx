@@ -1155,6 +1155,14 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   </div>
 </div>
 
+<div className="workstation-base">
+  <div className="computer-keyboard">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div className="computer-mouse"></div>
+</div>
+
 <div className="market-float market-float-one">
   <strong>EUR/USD</strong>
   <span className="up">▲ Bullish movement</span>
