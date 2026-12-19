@@ -133,6 +133,151 @@ async function submitSupportMessage() {
 
   setSupportLoading(false);
 }
+
+async function loadVideos() {
+  const { data, error } = await supabase
+    .from('videos')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    setVideoNotice('Could not load videos: ' + error.message);
+    return;
+  }
+
+  const preparedVideos = await Promise.all(
+    (data || []).map(async video => {
+      if (video.video_type === 'upload' && video.storage_path) {
+        const { data: signed, error: signedError } =
+          await supabase.storage
+            .from('trading-videos')
+            .createSignedUrl(video.storage_path, 3600);
+
+        return {
+          ...video,
+          playback_url: signedError ? null : signed?.signedUrl
+        };
+      }
+
+      return { ...video, playback_url: video.video_url };
+    })
+  );
+
+  setVideos(preparedVideos);
+}
+
+async function saveVideo() {
+  if (!videoTitle.trim()) {
+    setVideoNotice('Please enter a video title.');
+    return;
+  }
+
+  if (videoType === 'upload' && !videoFile) {
+    setVideoNotice('Please select an MP4 video.');
+    return;
+  }
+
+  if (videoType === 'youtube' && !youtubeUrl.trim()) {
+    setVideoNotice('Please enter a YouTube link.');
+    return;
+  }
+
+  if (videoType === 'upload') {
+    if (videoFile.size > 50 * 1024 * 1024) {
+      setVideoNotice('Video must not exceed 50 MB.');
+      return;
+    }
+
+    if (videoFile.type !== 'video/mp4') {
+      setVideoNotice('Only MP4 videos are allowed.');
+      return;
+    }
+  }
+
+  setVideoLoading(true);
+  setVideoNotice('');
+
+  let storagePath = null;
+
+  if (videoType === 'upload') {
+    storagePath = `${Date.now()}-${videoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('trading-videos')
+      .upload(storagePath, videoFile, {
+        contentType: 'video/mp4',
+        upsert: false
+      });
+
+    if (uploadError) {
+      setVideoNotice('Upload failed: ' + uploadError.message);
+      setVideoLoading(false);
+      return;
+    }
+  }
+
+  const { error } = await supabase.from('videos').insert({
+    title: videoTitle.trim(),
+    description: videoDescription.trim(),
+    video_type: videoType,
+    video_url: videoType === 'youtube' ? youtubeUrl.trim() : null,
+    storage_path: storagePath,
+    is_published: false
+  });
+
+  if (error) {
+    if (storagePath) {
+      await supabase.storage.from('trading-videos').remove([storagePath]);
+    }
+
+    setVideoNotice('Could not save video: ' + error.message);
+  } else {
+    setVideoNotice('Video saved as unpublished.');
+    setVideoTitle('');
+    setVideoDescription('');
+    setVideoFile(null);
+    setYoutubeUrl('');
+    await loadVideos();
+  }
+
+  setVideoLoading(false);
+}
+
+async function toggleVideoPublish(video) {
+  const { error } = await supabase
+    .from('videos')
+    .update({ is_published: !video.is_published })
+    .eq('id', video.id);
+
+  if (error) {
+    setVideoNotice('Update failed: ' + error.message);
+  } else {
+    setVideoNotice('Video publication status updated.');
+    await loadVideos();
+  }
+}
+
+async function deleteVideo(video) {
+  const { error } = await supabase
+    .from('videos')
+    .delete()
+    .eq('id', video.id);
+
+  if (error) {
+    setVideoNotice('Delete failed: ' + error.message);
+    return;
+  }
+
+  if (video.storage_path) {
+    await supabase.storage
+      .from('trading-videos')
+      .remove([video.storage_path]);
+  }
+
+  setVideoNotice('Video deleted.');
+  await loadVideos();
+}
+
   
 async function loadClientSupportMessages() {
   if (!session?.user || !supabase) return;
