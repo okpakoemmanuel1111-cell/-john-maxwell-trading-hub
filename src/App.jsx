@@ -891,7 +891,7 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   <tv-ticker-tape
     symbols="FX:EURUSD,FX:GBPUSD,FX:USDJPY,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"
     hide-chart
-    item-size="compact"
+    item-size="normal"
   >
     Loading live market data...
   </tv-ticker-tape>
