@@ -223,6 +223,11 @@ async function saveVideo() {
     video_type: videoType,
     video_url: videoType === 'youtube' ? youtubeUrl.trim() : null,
     storage_path: storagePath,
+    thumbnail_url: videoThumbnailUrl.trim() || (
+  videoType === 'youtube'
+    ? `https://img.youtube.com/vi/${youtubeUrl.split('v=')[1]?.split('&')[0] || youtubeUrl.split('/').pop().split('?')[0]}/hqdefault.jpg`
+    : null
+),
     is_published: false
   });
 
