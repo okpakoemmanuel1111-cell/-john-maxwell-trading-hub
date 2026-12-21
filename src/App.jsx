@@ -1911,6 +1911,7 @@ connected and confident in managing their accounts.
 )}
     </div>
   </div>
+  </div>
 {profile?.role==='admin'&&<button className="gold-btn admin-btn" onClick={()=>go('admin')}>{t.admin}</button>}</main>}
  
 
