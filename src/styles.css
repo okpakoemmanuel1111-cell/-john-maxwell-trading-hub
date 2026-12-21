@@ -1607,10 +1607,6 @@ main.dashboard {
 /* MOBILE HOMEPAGE TRADING VISUAL FIX */
 @media (max-width: 600px) {
 
-  .hero {
-    overflow: hidden;
-  }
-
   .hero h1 {
     position: relative;
     z-index: 2;
