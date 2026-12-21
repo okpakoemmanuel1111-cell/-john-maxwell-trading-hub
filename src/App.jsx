@@ -592,14 +592,17 @@ async function loadAdminSupportMessages() {
     .from('trading_positions')
     .select('*')
     .eq('user_id', session.user.id)
-    .eq('status', 'open')
     .order('created_at', { ascending: false });
 
   if (error) {
     setTradingPositions([]);
+    setAllTradingPositions([]);
     setTradingPositionsError(error.message);
   } else {
-    setTradingPositions(data || []);
+    setAllTradingPositions(data || []);
+    setTradingPositions(
+      (data || []).filter(trade => trade.status === 'open')
+    );
   }
 
   setTradingPositionsLoading(false);
