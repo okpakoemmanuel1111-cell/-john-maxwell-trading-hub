@@ -568,6 +568,32 @@ async function loadAdminSupportMessages() {
   loadClientTransactions();
 }, [page, session, profile]);
   useEffect(() => {
+    async function loadClientTradingPositions() {
+  if (
+    page !== 'dashboard' ||
+    !session?.user ||
+    profile?.role === 'admin'
+  ) return;
+
+  setTradingPositionsLoading(true);
+  setTradingPositionsError('');
+
+  const { data, error } = await supabase
+    .from('trading_positions')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .eq('status', 'open')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    setTradingPositions([]);
+    setTradingPositionsError(error.message);
+  } else {
+    setTradingPositions(data || []);
+  }
+
+  setTradingPositionsLoading(false);
+}
   async function loadClientBalances() {
     if (
       page !== 'dashboard' ||
