@@ -2368,13 +2368,22 @@ connected and confident in managing their accounts.
             }}
           />
 
+
           <button
-            className="gold-btn"
-            disabled={updatingTrade || editingTradeId !== trade.id || editingProfitLoss === ''}
-            onClick={() => updateTradingPosition(trade.id)}
-          >
-            {updatingTrade ? 'Updating...' : 'Update & Close Position'}
-          </button>
+  className="gold-btn"
+  disabled={updatingTrade || editingTradeId !== trade.id || editingProfitLoss === ''}
+  onClick={() => updateTradingPosition(trade.id)}
+>
+  {updatingTrade ? 'Updating...' : 'Update P/L'}
+</button>
+
+<button
+  className="gold-btn"
+  disabled={updatingTrade || editingTradeId !== trade.id || editingProfitLoss === ''}
+  onClick={() => closeTradingPosition(trade.id)}
+>
+  {updatingTrade ? 'Processing...' : 'Close Trade'}
+</button>
         </div>
       )}
     </div>
