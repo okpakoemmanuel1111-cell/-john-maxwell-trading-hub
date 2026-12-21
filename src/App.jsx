@@ -993,6 +993,29 @@ async function saveTradingPosition() {
 
   setTradeSaving(false);
 }
+  async function loadAdminTradingPositions() {
+  if (profile?.role !== 'admin' || !selectedClient) {
+    setAdminTradingPositions([]);
+    return;
+  }
+
+  setAdminTradingLoading(true);
+
+  const { data, error } = await supabase
+    .from('trading_positions')
+    .select('*')
+    .eq('user_id', selectedClient.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    setAdminTradingPositions([]);
+    setTradeNotice(error.message);
+  } else {
+    setAdminTradingPositions(data || []);
+  }
+
+  setAdminTradingLoading(false);
+}
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
