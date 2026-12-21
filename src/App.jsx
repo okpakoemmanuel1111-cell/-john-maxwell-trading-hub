@@ -951,7 +951,48 @@ async function testEmailNotification() {
 
   setAdminBalancesLoading(false);
   }
+async function saveTradingPosition() {
+  if (profile?.role !== 'admin' || !selectedClient) {
+    setTradeNotice('Please select a client first.');
+    return;
+  }
 
+  if (
+    !tradeLotSize ||
+    !tradeEntryPrice ||
+    Number(tradeLotSize) <= 0 ||
+    Number(tradeEntryPrice) <= 0
+  ) {
+    setTradeNotice('Enter a valid lot size and entry price.');
+    return;
+  }
+
+  setTradeSaving(true);
+  setTradeNotice('');
+
+  const { error } = await supabase
+    .from('trading_positions')
+    .insert({
+      user_id: selectedClient.id,
+      pair: tradePair,
+      direction: tradeDirection,
+      lot_size: Number(tradeLotSize),
+      entry_price: Number(tradeEntryPrice),
+      profit_loss: Number(tradeProfitLoss) || 0,
+      status: 'open'
+    });
+
+  if (error) {
+    setTradeNotice(error.message);
+  } else {
+    setTradeNotice('Trading position added successfully.');
+    setTradeLotSize('');
+    setTradeEntryPrice('');
+    setTradeProfitLoss('0');
+  }
+
+  setTradeSaving(false);
+}
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
