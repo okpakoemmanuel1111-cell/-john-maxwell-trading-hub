@@ -1595,24 +1595,7 @@ main.dashboard {
   border-radius: 50%;
   box-shadow: 0 0 12px #35c98b;
 }
-/* GOLD MARKET MOVEMENT EFFECT */
 
-.hero-art {
-  position: relative;
-}
-
-.hero-art::before {
-  content: "↗";
-  position: absolute;
-  right: 5%;
-  top: 5%;
-  font-size: 180px;
-  font-weight: 900;
-  color: rgba(217, 173, 85, 0.13);
-  text-shadow: 0 0 35px rgba(217, 173, 85, 0.25);
-  z-index: 0;
-  pointer-events: none;
-}
 
 @media (max-width: 600px) {
   .hero-art::before {
