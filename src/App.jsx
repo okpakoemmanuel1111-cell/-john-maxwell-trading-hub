@@ -2195,6 +2195,91 @@ connected and confident in managing their accounts.
             )}
           </div>
         ))}
+        {selectedClient && (
+  <div className="admin-section-card">
+    <h2>Trading Management</h2>
+    <p>Manage trading positions for {selectedClient.full_name}.</p>
+
+    <label>Currency Pair</label>
+    <select
+      value={tradePair}
+      onChange={e => setTradePair(e.target.value)}
+    >
+      <option value="EUR/USD">EUR/USD</option>
+      <option value="GBP/USD">GBP/USD</option>
+      <option value="USD/JPY">USD/JPY</option>
+      <option value="AUD/USD">AUD/USD</option>
+      <option value="BTC/USD">BTC/USD</option>
+      <option value="ETH/USD">ETH/USD</option>
+    </select>
+
+    <label>Trade Direction</label>
+    <select
+      value={tradeDirection}
+      onChange={e => setTradeDirection(e.target.value)}
+    >
+      <option value="BUY">BUY</option>
+      <option value="SELL">SELL</option>
+    </select>
+
+    <label>Lot Size</label>
+    <input
+      type="number"
+      step="0.01"
+      value={tradeLotSize}
+      onChange={e => setTradeLotSize(e.target.value)}
+      placeholder="e.g. 0.20"
+    />
+
+    <label>Entry Price</label>
+    <input
+      type="number"
+      step="any"
+      value={tradeEntryPrice}
+      onChange={e => setTradeEntryPrice(e.target.value)}
+      placeholder="e.g. 1.0820"
+    />
+
+    <label>Profit or Loss (USD)</label>
+    <input
+      type="number"
+      step="0.01"
+      value={tradeProfitLoss}
+      onChange={e => setTradeProfitLoss(e.target.value)}
+      placeholder="e.g. 185.00 or -28.00"
+    />
+
+    <button
+      className="primary-btn"
+      onClick={saveTradingPosition}
+      disabled={tradeSaving}
+    >
+      {tradeSaving ? 'Saving...' : 'Add Trading Position'}
+    </button>
+
+    {tradeNotice && <p>{tradeNotice}</p>}
+
+    <h3>Client Trading Positions</h3>
+
+    {adminTradingLoading && <p>Loading positions...</p>}
+
+    {!adminTradingLoading && adminTradingPositions.length === 0 && (
+      <p>No trading positions recorded.</p>
+    )}
+
+    {adminTradingPositions.map(trade => (
+      <div className="admin-record" key={trade.id}>
+        <div>
+          <strong>{trade.pair}</strong>
+          <p>{trade.direction} · {trade.lot_size} lots</p>
+          <p>Entry: {trade.entry_price}</p>
+          <p>Profit/Loss: ${Number(trade.profit_loss).toFixed(2)}</p>
+          <small>Status: {trade.status}</small>
+        </div>
+      </div>
+    ))}
+  </div>
+)}
       </div>
       
       <div id="admin-videos" className="admin-section-card">
