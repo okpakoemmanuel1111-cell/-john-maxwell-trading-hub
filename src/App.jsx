@@ -1591,7 +1591,7 @@ connected and confident in managing their accounts.
       <span>Performance history</span>
     </div>
     <div className="performance-chart">
-      <svg viewBox="0 0 600 190" role="img" aria-label="Trading performance chart"
+      <svg viewBox="0 0 600 190" role="img" aria-label="Trading performance chart">
         <path d="M0 155 H600 M0 110 H600 M0 65 H600 M0 20 H600" stroke="rgba(255,255,255,.10)" fill="none"/>
         <path d="M0 160 L65 140 L120 148 L180 105 L240 118 L300 80 L365 94 L420 55 L480 70 L540 30 L600 15" stroke="#d4af37" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M0 160 L65 140 L120 148 L180 105 L240 118 L300 80 L365 94 L420 55 L480 70 L540 30 L600 15 L600 190 L0 190 Z" fill="rgba(212,175,55,.10)"/>
