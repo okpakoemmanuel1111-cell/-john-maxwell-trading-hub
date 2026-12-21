@@ -86,6 +86,7 @@ const [depositNotice, setDepositNotice] = useState('');
 const [deposits, setDeposits] = useState([]);
   const [balances, setBalances] = useState([]);
   const [tradingPositions, setTradingPositions] = useState([]);
+  const [allTradingPositions, setAllTradingPositions] = useState([]);
 const [tradingPositionsLoading, setTradingPositionsLoading] = useState(false);
 const [tradingPositionsError, setTradingPositionsError] = useState('');
 const [balancesLoading, setBalancesLoading] = useState(false);
