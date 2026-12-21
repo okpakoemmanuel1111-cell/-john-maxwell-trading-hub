@@ -1135,7 +1135,26 @@ async function updateWithdrawalStatus(withdrawalId, status) {
   async function logout() { await supabase.auth.signOut(); setPage('home'); setNotice(''); }
   const go = p => { setPage(p); setMobileOpen(false); setNotice(''); };
   const signedIn = Boolean(session);
+const totalTradingProfit = allTradingPositions.reduce(
+  (sum, trade) => sum + Number(trade.profit_loss || 0),
+  0
+);
 
+const actualOpenTrades = allTradingPositions.filter(
+  trade => trade.status === 'open'
+).length;
+
+const closedTrades = allTradingPositions.filter(
+  trade => trade.status === 'closed'
+);
+
+const winningTrades = closedTrades.filter(
+  trade => Number(trade.profit_loss) > 0
+).length;
+
+const actualWinRate = closedTrades.length > 0
+  ? Math.round((winningTrades / closedTrades.length) * 100)
+  : 0;
   return <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#" onClick={()=>go('home')}><span className="brand-mark">JM</span><span>JOHN MAXWELL<small>TRADING HUB</small></span></a>
