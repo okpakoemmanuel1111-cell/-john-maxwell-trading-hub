@@ -1526,23 +1526,34 @@ connected and confident in managing their accounts.
   </div>
 
   <div className="trading-preview">
-    <div className="trading-preview-heading">
-      <h3>{t.openPositions}</h3>
-      <span>Current positions</span>
-    </div>
-    <div className="sample-trade">
-      <div><strong>EUR/USD</strong><small>BUY · 0.20 lots</small></div>
-      <div><small>Entry: 1.0820</small><strong className="trade-positive">+$185.00</strong></div>
-    </div>
-    <div className="sample-trade">
-      <div><strong>GBP/USD</strong><small>SELL · 0.10 lots</small></div>
-      <div><small>Entry: 1.2710</small><strong className="trade-positive">+$92.00</strong></div>
-    </div>
-    <div className="sample-trade">
-      <div><strong>USD/JPY</strong><small>BUY · 0.15 lots</small></div>
-      <div><small>Entry: 149.20</small><strong className="trade-negative">-$28.00</strong></div>
-    </div>
+  <div className="trading-preview-heading">
+    <h3>{t.openPositions}</h3>
+    <span>Current positions</span>
   </div>
+
+  {tradingPositionsLoading ? (
+    <p>Loading trading positions...</p>
+  ) : tradingPositionsError ? (
+    <p>{tradingPositionsError}</p>
+  ) : tradingPositions.length === 0 ? (
+    <p>No open positions yet.</p>
+  ) : (
+    tradingPositions.map((trade) => (
+      <div className="sample-trade" key={trade.id}>
+        <div>
+          <strong>{trade.pair}</strong>
+          <small>{trade.direction} · {trade.lot_size} lots</small>
+        </div>
+        <div>
+          <small>Entry: {trade.entry_price}</small>
+          <strong className={Number(trade.profit_loss) >= 0 ? 'trade-positive' : 'trade-negative'}>
+            {Number(trade.profit_loss) >= 0 ? '+' : '-'}$
+            {Math.abs(Number(trade.profit_loss)).toFixed(2)}
+          </strong>
+        </div>
+      </div>
+    ))
+  )}
 </div>
   
 <div className="dash-grid">
