@@ -1312,6 +1312,14 @@ const actualWinRate = closedTrades.length > 0
   <button className={selectedMarket === 'BITSTAMP:BTCUSD' ? 'active' : ''} onClick={() => setSelectedMarket('BITSTAMP:BTCUSD')}>BTC/USD</button>
   <button className={selectedMarket === 'BITSTAMP:ETHUSD' ? 'active' : ''} onClick={() => setSelectedMarket('BITSTAMP:ETHUSD')}>ETH/USD</button>
 </div>
+  <div className="buy-signal-badge">
+  <span className="signal-pulse"></span>
+  <div>
+    <strong>BUY SIGNAL</strong>
+    <small>MARKET OPPORTUNITY</small>
+  </div>
+  <TrendingUp size={25}/>
+</div>
 <div className="chart-live-frame">
   <iframe
     src={`https://www.tradingview.com/widgetembed/?symbol=${encodeURIComponent(selectedMarket)}&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en`}
