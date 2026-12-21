@@ -1587,10 +1587,13 @@ connected and confident in managing their accounts.
 
   <div className="overview-stats">
     <div className="overview-stat">
-      <span>Account Equity</span>
-      <h2>$12,850.00</h2>
-      <small>Account overview</small>
-    </div>
+  <span>Trading Profit</span>
+  <h2 className={totalTradingProfit >= 0 ? 'trade-positive' : 'trade-negative'}>
+    {totalTradingProfit >= 0 ? '+' : '-'}$
+    {Math.abs(totalTradingProfit).toFixed(2)}
+  </h2>
+  <small>Recorded trading results</small>
+</div>
     <div className="overview-stat">
       <span>Trading Profit</span>
       <h2>+$1,250.00</h2>
