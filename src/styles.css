@@ -1549,5 +1549,50 @@ main.dashboard {
     width: 145px;
   }
 }
-/* FORCE WORKSTATION ELEMENTS INTO VIEW */
+/* GLOWING BUY SIGNAL BADGE */
+
+.buy-signal-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 15px auto;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #092d25, #0b4936);
+  border: 1px solid #35c98b;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(53, 201, 139, 0.35);
+}
+
+.buy-signal-badge strong,
+.buy-signal-badge small {
+  display: block;
+}
+
+.buy-signal-badge strong {
+  color: #35c98b;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+}
+
+.buy-signal-badge small {
+  color: #c2d9ce;
+  font-size: 9px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.buy-signal-badge svg {
+  color: #35c98b;
+}
+
+.signal-pulse {
+  width: 11px;
+  height: 11px;
+  background: #35c98b;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #35c98b;
+}
 
