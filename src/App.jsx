@@ -1600,10 +1600,10 @@ connected and confident in managing their accounts.
       <small>Sample positions</small>
     </div>
     <div className="overview-stat">
-      <span>Open Trades</span>
-      <h2>3</h2>
-      <small>Sample positions</small>
-    </div>
+  <span>Open Trades</span>
+  <h2>{actualOpenTrades}</h2>
+  <small>Currently open positions</small>
+</div>
     <div className="overview-stat">
       <span>Win Rate</span>
       <h2>78%</h2>
