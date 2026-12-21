@@ -1032,7 +1032,6 @@ async function saveTradingPosition() {
     .from('trading_positions')
     .update({
       profit_loss: Number(editingProfitLoss),
-      status: 'closed',
       updated_at: new Date().toISOString()
     })
     .eq('id', tradeId);
@@ -1040,7 +1039,7 @@ async function saveTradingPosition() {
   if (error) {
     setTradeNotice(error.message);
   } else {
-    setTradeNotice('Trading position updated and closed successfully.');
+    setTradeNotice('Trading profit/loss updated successfully. Position remains open.');
     setEditingTradeId(null);
     setEditingProfitLoss('');
     await loadAdminTradingPositions();
