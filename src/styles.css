@@ -1604,6 +1604,7 @@ main.dashboard {
   }
 }
 
+
 /* MOBILE HOMEPAGE TRADING VISUAL FIX */
 @media (max-width: 600px) {
 
@@ -1612,14 +1613,13 @@ main.dashboard {
     z-index: 2;
   }
 
-  .hero .market-overview,
-  .hero .chart-card {
+  .hero .market-overview {
     max-width: 100%;
     min-width: 0;
-    margin: 20px auto;
   }
 
-} 
+}
+
 
 /* MOBILE LIVE CHARTS ADJUSTMENT */
 @media (max-width: 600px) {
