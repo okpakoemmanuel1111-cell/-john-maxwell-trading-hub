@@ -633,6 +633,7 @@ async function loadAdminSupportMessages() {
 }, [page, session, profile]);
   useEffect(() => {
   loadAdminClientBalances();
+  loadAdminTradingPositions();
 }, [selectedClient, profile]);
   useEffect(() => {
   async function loadAdminWithdrawals() {
