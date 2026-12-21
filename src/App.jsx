@@ -2324,16 +2324,39 @@ connected and confident in managing their accounts.
     )}
 
     {adminTradingPositions.map(trade => (
-      <div className="admin-record" key={trade.id}>
-        <div>
-          <strong>{trade.pair}</strong>
-          <p>{trade.direction} · {trade.lot_size} lots</p>
-          <p>Entry: {trade.entry_price}</p>
-          <p>Profit/Loss: ${Number(trade.profit_loss).toFixed(2)}</p>
-          <small>Status: {trade.status}</small>
+  <div className="admin-record" key={trade.id}>
+    <div>
+      <strong>{trade.pair}</strong>
+      <p>{trade.direction} · {trade.lot_size} lots</p>
+      <p>Entry: {trade.entry_price}</p>
+      <p>Profit/Loss: ${Number(trade.profit_loss).toFixed(2)}</p>
+      <small>Status: {trade.status}</small>
+
+      {trade.status === 'open' && (
+        <div className="trade-edit">
+          <input
+            type="number"
+            step="0.01"
+            placeholder="Enter final profit or loss"
+            value={editingTradeId === trade.id ? editingProfitLoss : ''}
+            onChange={e => {
+              setEditingTradeId(trade.id);
+              setEditingProfitLoss(e.target.value);
+            }}
+          />
+
+          <button
+            className="gold-btn"
+            disabled={updatingTrade || editingTradeId !== trade.id || editingProfitLoss === ''}
+            onClick={() => updateTradingPosition(trade.id)}
+          >
+            {updatingTrade ? 'Updating...' : 'Update & Close Position'}
+          </button>
         </div>
-      </div>
-    ))}
+      )}
+    </div>
+  </div>
+))}
   </div>
 )}
       
