@@ -1024,6 +1024,30 @@ async function saveTradingPosition() {
 
   setAdminTradingLoading(false);
 }
+  async function updateTradingPosition(tradeId) {
+  setUpdatingTrade(true);
+  setTradeNotice('');
+
+  const { error } = await supabase
+    .from('trading_positions')
+    .update({
+      profit_loss: Number(editingProfitLoss),
+      status: 'closed',
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', tradeId);
+
+  if (error) {
+    setTradeNotice(error.message);
+  } else {
+    setTradeNotice('Trading position updated and closed successfully.');
+    setEditingTradeId(null);
+    setEditingProfitLoss('');
+    await loadAdminTradingPositions();
+  }
+
+  setUpdatingTrade(false);
+  }
 async function updateWithdrawalStatus(withdrawalId, status) {
   if (!session?.user || profile?.role !== 'admin') {
     setWithdrawalNotice('Administrator access required.');
