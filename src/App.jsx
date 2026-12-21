@@ -2073,6 +2073,7 @@ connected and confident in managing their accounts.
           </div>
         ))}
 
+        </div>
         {selectedClient && (
           <div className="admin-record">
             <div>
