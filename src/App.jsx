@@ -1595,10 +1595,10 @@ connected and confident in managing their accounts.
   <small>Recorded trading results</small>
 </div>
     <div className="overview-stat">
-      <span>Trading Profit</span>
-      <h2>+$1,250.00</h2>
-      <small>Sample positions</small>
-    </div>
+  <span>Closed Trades</span>
+  <h2>{closedTrades.length}</h2>
+  <small>Completed positions</small>
+</div>
     <div className="overview-stat">
   <span>Open Trades</span>
   <h2>{actualOpenTrades}</h2>
