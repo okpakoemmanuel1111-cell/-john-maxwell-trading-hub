@@ -1606,7 +1606,7 @@ connected and confident in managing their accounts.
 </div>
     <div className="overview-stat">
       <span>Win Rate</span>
-      <h2>78%</h2>
+      <h2>{actualWinRate}%</h2>
       <small>Current positions</small>
     </div>
   </div>
