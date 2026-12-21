@@ -2073,7 +2073,7 @@ connected and confident in managing their accounts.
           </div>
         ))}
 
-        </div>
+        
         {selectedClient && (
           <div className="admin-record">
             <div>
@@ -2196,6 +2196,7 @@ connected and confident in managing their accounts.
             )}
           </div>
         ))}
+        </div>
         {selectedClient && (
   <div className="admin-section-card">
     <h2>Trading Management</h2>
@@ -2281,7 +2282,7 @@ connected and confident in managing their accounts.
     ))}
   </div>
 )}
-      </div>
+      
 
 
       
