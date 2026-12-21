@@ -1604,3 +1604,24 @@ main.dashboard {
     top: 0;
   }
 }
+
+/* MOBILE HOMEPAGE TRADING VISUAL FIX */
+@media (max-width: 600px) {
+
+  .hero {
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero .market-overview,
+  .hero .chart-card {
+    max-width: 100%;
+    min-width: 0;
+    margin: 20px auto;
+  }
+
+}
